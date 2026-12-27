@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>Tabela Price e SAC: calcule parcelas de financiamento | RPN Kit</title>
+<meta name="description" content="Compare sistemas Price e SAC com um exemplo original de financiamento, fórmulas, juros, amortização e saldo devedor.">
+<link rel="canonical" href="https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/">
+<link rel="alternate" hreflang="pt-BR" href="https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/">
+<link rel="alternate" hreflang="en" href="https://sampaio-tech.github.io/calc-legal-docs/en/guides/price-sac-loan-amortization/">
+<link rel="alternate" hreflang="x-default" href="https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/">
+<link rel="icon" type="image/png" href="../../assets/images/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RPN Kit">
+<meta property="og:title" content="Tabela Price e SAC: calcule parcelas de financiamento | RPN Kit">
+<meta property="og:description" content="Compare sistemas Price e SAC com um exemplo original de financiamento, fórmulas, juros, amortização e saldo devedor.">
+<meta property="og:url" content="https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/">
+<meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Tabela Price e SAC: calcule parcelas de financiamento | RPN Kit","description":"Compare sistemas Price e SAC com um exemplo original de financiamento, fórmulas, juros, amortização e saldo devedor.","url":"https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/"},"headline":"Tabela Price e SAC: como calcular parcelas de financiamento","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp"}},"mainEntityOfPage":"https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a>
+<nav class="nav-links" aria-label="Navegação principal">
+<a href="../../calculadoras/">Calculadoras</a>
+<a href="../">Guias</a>
+<a href="../../privacy-policy/">Política de Privacidade</a>
+</nav>
+<div class="nav-utility">
+<a class="nav-language" hreflang="en" lang="en" href="../../en/guides/price-sac-loan-amortization/" aria-label="English">◎ EN</a>
+<a class="button light small" href="../../baixar/">Baixar o app <span class="arrow" aria-hidden="true">↗</span></a>
+</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Localização"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Guias</a><span aria-hidden="true">/</span><span aria-current="page">Tabela Price e SAC: como calcular parcelas de financiamento</span></nav>
+<article class="article"><div class="eyebrow">Guia prático · RPN Kit</div><h1>Tabela Price e SAC: como calcular parcelas de financiamento</h1>
+<p class="article-intro">Compare sistemas Price e SAC com um exemplo original de financiamento, fórmulas, juros, amortização e saldo devedor.</p><p>A parcela de um financiamento costuma reunir dois componentes: juros sobre o saldo devedor e amortização do principal. Uma tabela de amortização detalha esses valores ao longo do contrato. No Brasil, dois sistemas comuns são a Tabela Price, com parcelas aproximadamente constantes, e o SAC (Sistema de Amortização Constante), que tem amortização fixa e parcelas decrescentes.</p>
+<h2>Exemplo: R$ 7.200 em 12 meses, a 1,5% ao mês</h2>
+<p>Considere pagamentos no fim de cada mês, taxa fixa, sem tarifas, seguros, tributos ou parcela residual. A fórmula da Price é <code>parcela = principal × taxa / (1 − (1 + taxa)^(-n))</code>. No SAC, a amortização mensal é <code>principal / n</code> e os juros incidem sobre o saldo devedor inicial do período.</p>
+<table><thead><tr><th scope="col">Medida</th><th scope="col">Price</th><th scope="col">SAC</th></tr></thead><tbody><tr><th scope="row">Primeira parcela</th><td>R$ 660,10</td><td>R$ 708,00</td></tr><tr><th scope="row">Juros do primeiro mês</th><td>R$ 108,00</td><td>R$ 108,00</td></tr><tr><th scope="row">Amortização do primeiro mês</th><td>R$ 552,10</td><td>R$ 600,00</td></tr><tr><th scope="row">Última parcela</th><td>Cerca de R$ 660,10</td><td>R$ 609,00</td></tr><tr><th scope="row">Juros totais antes do arredondamento</th><td>Cerca de R$ 721,15</td><td>R$ 702,00</td></tr></tbody></table>
+<p>Os cálculos utilizam valores intermediários não arredondados. Em tabelas com arredondamento de cada parcela para centavos, a última parcela e o total podem variar alguns centavos para liquidar o saldo.</p>
+<h2>Calcule a parcela Price com as teclas TVM</h2>
+<p>Em uma sessão nova do estilo HP 12C em RPN, com os registros financeiros limpos e modo END, use <code>g 8 7200 PV 12 n 1,5 i 0 FV PMT</code>. A parcela negativa de aproximadamente −660,10 representa uma saída mensal em oposição ao dinheiro recebido no início do financiamento.</p>
+<h2>Qual sistema vale mais a pena?</h2>
+<p>Nestas hipóteses, o SAC amortiza o principal mais rápido e reduz os juros em comparação com a Price, mas a primeira parcela é maior. A Price oferece parcelas mais uniformes e pode se ajustar melhor a uma restrição mensal de orçamento. Um contrato real pode ter Custo Efetivo Total diferente por causa de tarifas, seguros, tributos ou juros variáveis. Compare todos os fluxos de caixa, e não apenas a taxa hipotética deste exemplo.</p>
+<p>No aplicativo RPN Kit, as configurações das calculadoras financeiras compatíveis incluem a tela de comparação entre Price e SAC e opções de exportação em PDF ou CSV. As prévias do navegador podem não incluir a tabela completa. Esses cálculos são educacionais e não substituem o cronograma oficial da instituição financeira.</p></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">
+<div class="card-top"><img src="../../assets/images/classic-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 12C</h3><div class="model-tag">Financeira · RPN</div></div>
+<p>Calcule juros, pagamentos e investimentos com a lógica RPN clássica e registros financeiros separados.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#d6d8da" href="../../calculadoras/hp-12c-platinum/">
+<div class="card-top"><img src="../../assets/images/platinum-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 12C Platinum</h3><div class="model-tag">Financeira · RPN e ALG</div></div>
+<p>Explore as funções financeiras e alterne entre notação RPN e entrada algébrica.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#9ebbcf" href="../../calculadoras/hp-15c/">
+<div class="card-top"><img src="../../assets/images/scientific-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 15C</h3><div class="model-tag">Científica · RPN</div></div>
+<p>Uma calculadora científica em RPN para matemática, engenharia e programação de operações.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#c6ad55" href="../../calculadoras/ba-ii-plus/">
+<div class="card-top"><img src="../../assets/images/business-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>BA II Plus</h3><div class="model-tag">Financeira · CPT</div></div>
+<p>Use planilhas financeiras para analisar pagamentos, fluxo de caixa e outras decisões de negócio.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#b9a9d6" href="../../calculadoras/scientific-991/">
+<div class="card-top"><img src="../../assets/images/profiles-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>Scientific 991</h3><div class="model-tag">Científica · Expressões</div></div>
+<p>Veja expressões matemáticas, escolha perfis de teclado e use ferramentas científicas para estudar.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a></div></div></section></main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a><p>Calculadoras financeiras e científicas para estudar, praticar e calcular.</p>
+<p>Conteúdo educativo, não constitui aconselhamento financeiro, fiscal ou profissional.</p><p>RPN Kit é um aplicativo independente. Não é afiliado, patrocinado, aprovado ou endossado pela HP, Texas Instruments, Casio ou qualquer outro fabricante ou aplicativo de terceiros. As marcas e nomes de modelos pertencem aos respectivos titulares e são usados apenas para identificar os tipos de calculadora.</p></div>
+<div><h3>Calculadoras</h3><a href="../../calculadoras/hp-12c/">HP 12C</a><a href="../../calculadoras/hp-12c-platinum/">HP 12C Platinum</a><a href="../../calculadoras/hp-15c/">HP 15C</a><a href="../../calculadoras/ba-ii-plus/">BA II Plus</a><a href="../../calculadoras/scientific-991/">Scientific 991</a></div>
+<div><h3>RPN Kit</h3>
+<a href="../">Guias</a>
+<a href="../../baixar/">Baixar o app</a>
+<a href="../../privacy-policy/">Política de Privacidade</a>
+<a href="../../terms-of-use/">Termos de Uso</a>
+<a href="mailto:anasampaiodev@gmail.com">Contato</a></div>
+</div><div class="footer-bottom"><span>© 2026 RPN Kit</span><span>Aplicativo e site independentes.</span></div></div></footer></body>
+</html>

@@ -1,0 +1,411 @@
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+from urllib.parse import urljoin
+import json
+import os
+import posixpath
+import shutil
+
+from models import MODELS, localized
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "docs"
+SITE_URL = os.getenv("SITE_URL", "https://sampaio-tech.github.io/calc-legal-docs/").rstrip("/") + "/"
+BRAND = "RPN Kit"
+CONTACT = "anasampaiodev@gmail.com"
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.sampaiotech.rpnkit"
+APP_STORE_URL = os.getenv("RPN_KIT_APP_STORE_URL", "")
+LANGUAGES = ("pt-BR", "en")
+MODEL_SLUGS = {
+    "hp12c": "hp-12c", "hp12c-platinum": "hp-12c-platinum", "hp15c": "hp-15c",
+    "ba-ii-plus": "ba-ii-plus", "scientific-991": "scientific-991",
+}
+STRINGS = {
+    "pt-BR": {
+        "calculators": "Calculadoras", "guides": "Guias", "download": "Baixar o app",
+        "contact": "Contato", "privacy": "Política de Privacidade", "terms": "Termos de Uso",
+        "home": "Início", "skip": "Ir para o conteúdo", "other_language": "EN",
+        "independent": "RPN Kit é um aplicativo independente. Não é afiliado, patrocinado, aprovado ou endossado pela HP, Texas Instruments, Casio ou qualquer outro fabricante ou aplicativo de terceiros. As marcas e nomes de modelos pertencem aos respectivos titulares e são usados apenas para identificar os tipos de calculadora.",
+        "footer_description": "Calculadoras financeiras e científicas para estudar, praticar e calcular.",
+        "all_calculators": "Todas as calculadoras", "all_guides": "Todos os guias",
+        "test": "Testar no navegador", "learn": "Continue aprendendo",
+        "online_preview": "Prévia interativa", "preview_notice": "Experimente o motor de cálculo no navegador. Esta prévia não inclui todas as telas, preferências ou funções de cada aparelho físico. Consulte os guias e verifique resultados importantes de forma independente.",
+        "no_js": "Para usar a calculadora interativa, habilite JavaScript. Os guias e os exemplos continuam disponíveis nesta página.",
+        "model_functions": "O que você pode calcular com o app", "example": "Experimente este cálculo",
+        "result": "Resultado esperado", "other_models": "Explore outros modelos", "store_notice": "A disponibilidade depende da publicação e da região da loja.",
+        "release_state": "A versão para iOS está sendo preparada. O link oficial da App Store será adicionado quando estiver disponível.",
+        "education": "Conteúdo educativo, não constitui aconselhamento financeiro, fiscal ou profissional.",
+    },
+    "en": {
+        "calculators": "Calculators", "guides": "Guides", "download": "Get the app",
+        "contact": "Contact", "privacy": "Privacy Policy", "terms": "Terms of Use",
+        "home": "Home", "skip": "Skip to content", "other_language": "PT",
+        "independent": "RPN Kit is an independent application. It is not affiliated with, sponsored, approved or endorsed by HP, Texas Instruments, Casio, or any other manufacturer or third-party app. Trademarks and model names belong to their respective owners and are used only to identify calculator types.",
+        "footer_description": "Financial and scientific calculators for learning, practicing and calculating.",
+        "all_calculators": "All calculators", "all_guides": "All guides",
+        "test": "Try in your browser", "learn": "Keep learning",
+        "online_preview": "Interactive preview", "preview_notice": "Try the calculation engine in your browser. This preview does not include every screen, preference or physical calculator function. Read the guides and verify important results independently.",
+        "no_js": "Enable JavaScript to operate the interactive calculator. Guides and examples remain available on this page.",
+        "model_functions": "What you can calculate with the app", "example": "Try this calculation",
+        "result": "Expected result", "other_models": "Explore other models", "store_notice": "Availability depends on the store release and country.",
+        "release_state": "The iOS version is being prepared. The official App Store link will be added when it is available.",
+        "education": "Educational content, not financial, tax or professional advice.",
+    },
+}
+
+
+@dataclass(frozen=True)
+class Page:
+    route: str
+    alternate: str
+    language: str
+    title: str
+    description: str
+    heading: str
+    main: str
+    kind: str = "page"
+    calculator: bool = False
+
+
+def loc(language: str, portuguese: str, english: str) -> str:
+    return portuguese if language == "pt-BR" else english
+
+
+def other(language: str) -> str:
+    return "en" if language == "pt-BR" else "pt-BR"
+
+
+def prefix(language: str) -> str:
+    return "" if language == "pt-BR" else "en/"
+
+
+def calculator_index(language: str) -> str:
+    return prefix(language) + loc(language, "calculadoras/", "calculators/")
+
+
+def model_route(language: str, model_key: str) -> str:
+    return calculator_index(language) + MODEL_SLUGS[model_key] + "/"
+
+
+def guide_index(language: str) -> str:
+    return prefix(language) + loc(language, "guias/", "guides/")
+
+
+def download_route(language: str) -> str:
+    return prefix(language) + loc(language, "baixar/", "download/")
+
+
+def legal_route(language: str, slug: str) -> str:
+    return prefix(language) + slug + "/"
+
+
+def content_route(language: str, kind: str, slug: str) -> str:
+    if kind == "legal":
+        return legal_route(language, slug)
+    return guide_index(language) + slug + "/"
+
+
+def relative_route(current: str, target: str) -> str:
+    relative = posixpath.relpath(target or ".", current or ".")
+    if target.endswith("/") or not target:
+        return "./" if relative == "." else relative + "/"
+    return relative
+
+
+def href(current: str, target: str) -> str:
+    return escape(relative_route(current, target), quote=True)
+
+
+def url(route: str) -> str:
+    return urljoin(SITE_URL, route)
+
+
+def cover(route: str, name: str, alt: str, width: int, height: int, eager: bool = False) -> str:
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<img src="{href(route, "assets/images/" + name)}" alt="{escape(alt, quote=True)}" width="{width}" height="{height}" {loading} decoding="async">'
+
+
+def button(route: str, target: str, label: str, style: str = "primary") -> str:
+    return f'<a class="button {style}" href="{href(route, target)}">{escape(label)} <span class="arrow" aria-hidden="true">↗</span></a>'
+
+
+def brand(route: str, language: str) -> str:
+    return f'<a class="brand" href="{href(route, prefix(language))}" aria-label="RPN Kit – {STRINGS[language]["home"]}">{cover(route, "platinum-icon.webp", "", 35, 35, True)}<span>RPN Kit</span></a>'
+
+
+def header(page: Page) -> str:
+    text = STRINGS[page.language]
+    return f"""
+<a class="skip-link" href="#main">{text["skip"]}</a>
+<header class="topbar"><div class="wrap nav">
+{brand(page.route, page.language)}
+<nav class="nav-links" aria-label="{loc(page.language, "Navegação principal", "Main navigation")}">
+<a href="{href(page.route, calculator_index(page.language))}">{text["calculators"]}</a>
+<a href="{href(page.route, guide_index(page.language))}">{text["guides"]}</a>
+<a href="{href(page.route, legal_route(page.language, "privacy-policy"))}">{text["privacy"]}</a>
+</nav>
+<div class="nav-utility">
+<a class="nav-language" hreflang="{other(page.language)}" lang="{other(page.language)}" href="{href(page.route, page.alternate)}" aria-label="{loc(page.language, "English", "Português do Brasil")}">◎ {text["other_language"]}</a>
+{button(page.route, download_route(page.language), text["download"], "light small")}
+</div></div></header>"""
+
+
+def footer(page: Page) -> str:
+    text = STRINGS[page.language]
+    model_links = "".join(f'<a href="{href(page.route, model_route(page.language, model.key))}">{escape(model.name)}</a>' for model in MODELS)
+    return f"""
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div>{brand(page.route, page.language)}<p>{text["footer_description"]}</p>
+<p>{text["education"]}</p><p>{text["independent"]}</p></div>
+<div><h3>{text["calculators"]}</h3>{model_links}</div>
+<div><h3>{loc(page.language, "RPN Kit", "RPN Kit")}</h3>
+<a href="{href(page.route, guide_index(page.language))}">{text["guides"]}</a>
+<a href="{href(page.route, download_route(page.language))}">{text["download"]}</a>
+<a href="{href(page.route, legal_route(page.language, "privacy-policy"))}">{text["privacy"]}</a>
+<a href="{href(page.route, legal_route(page.language, "terms-of-use"))}">{text["terms"]}</a>
+<a href="mailto:{CONTACT}">{text["contact"]}</a></div>
+</div><div class="footer-bottom"><span>© 2026 RPN Kit</span><span>{loc(page.language, "Aplicativo e site independentes.", "Independent application and website.")}</span></div></div></footer>"""
+
+
+def structured_data(page: Page) -> dict:
+    data = {"@context": "https://schema.org", "@type": "WebPage", "name": page.title,
+            "description": page.description, "url": url(page.route), "inLanguage": page.language,
+            "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE_URL}}
+    if page.kind == "article":
+        data.update({"@type": "Article", "headline": page.heading,
+                     "author": {"@type": "Organization", "name": BRAND},
+                     "publisher": {"@type": "Organization", "name": BRAND,
+                                   "logo": {"@type": "ImageObject", "url": url("assets/images/platinum-icon.webp")}},
+                     "mainEntityOfPage": url(page.route)})
+    if page.kind == "calculator":
+        data.update({"@type": "WebApplication", "name": page.heading,
+                     "applicationCategory": "EducationalApplication",
+                     "operatingSystem": "Any", "browserRequirements": "JavaScript",
+                     "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}})
+    return data
+
+
+def render(page: Page) -> str:
+    target = url(page.route)
+    language_pt = target if page.language == "pt-BR" else url(page.alternate)
+    language_en = target if page.language == "en" else url(page.alternate)
+    scripts = ""
+    if page.calculator:
+        scripts = "".join(f'<script src="{href(page.route, "assets/calculator/" + filename)}" defer></script>\n'
+                          for filename in ("engines.js", "hp15c.js", "preview.js"))
+    title = escape(page.title)
+    description = escape(page.description, quote=True)
+    schema = json.dumps(structured_data(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="{page.language}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{escape(target, quote=True)}">
+<link rel="alternate" hreflang="pt-BR" href="{language_pt}">
+<link rel="alternate" hreflang="en" href="{language_en}">
+<link rel="alternate" hreflang="x-default" href="{language_pt}">
+<link rel="icon" type="image/png" href="{href(page.route, "assets/images/favicon.png")}">
+<meta property="og:type" content="{"article" if page.kind == "article" else "website"}">
+<meta property="og:site_name" content="RPN Kit">
+<meta property="og:title" content="{escape(page.title, quote=True)}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{target}">
+<meta property="og:image" content="{url("assets/images/platinum-icon.webp")}">
+<meta property="og:locale" content="{loc(page.language,"pt_BR","en_US")}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{href(page.route, "assets/site.css")}">
+<script type="application/ld+json">{schema}</script>
+{scripts}</head>
+<body>{header(page)}<main id="main">{page.main}</main>{footer(page)}</body>
+</html>
+"""
+
+
+def model_cards(route: str, language: str, excluded: str | None = None) -> str:
+    cards = []
+    for model in MODELS:
+        if model.key == excluded:
+            continue
+        cards.append(f"""<a class="model-card" style="--model-accent:{model.accent}" href="{href(route, model_route(language, model.key))}">
+<div class="card-top">{cover(route, model.icon, "", 64, 64)}<span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>{escape(model.name)}</h3><div class="model-tag">{escape(localized(model.label, language))}</div></div>
+<p>{escape(localized(model.description, language))}</p><span class="card-link">{STRINGS[language]["test"]} <span aria-hidden="true">→</span></span>
+</a>""")
+    return "<div class=\"model-grid\">" + "".join(cards) + "</div>"
+
+
+def article_cards(route: str, language: str, content: list[dict], limit: int | None = None) -> str:
+    articles = [article for article in content if article["kind"] == "article" and article["lang"] == language]
+    if limit is not None:
+        articles = articles[:limit]
+    cards = "".join(f"""<a class="article-card" href="{href(route, content_route(language, article["kind"], article["slug"]))}">
+<div class="eyebrow">{loc(language, "Guia prático", "Practical guide")}</div><h3>{escape(article["heading"])}</h3>
+<p>{escape(article["description"])}</p><span class="card-link">{loc(language, "Ler artigo", "Read article")} <span aria-hidden="true">→</span></span></a>""" for article in articles)
+    return f'<div class="article-grid">{cards}</div>'
+
+
+def download_banner(route: str, language: str) -> str:
+    return f"""<section class="section"><div class="wrap"><div class="download-banner"><div>
+<h2>{loc(language, "Leve suas calculadoras com você.", "Take your calculators with you.")}</h2>
+<p>{loc(language, "No RPN Kit, os modelos têm sessões separadas e você pode alternar entre eles sem misturar os cálculos.", "In RPN Kit, models have separate sessions so you can switch between them without mixing your calculations.")}</p></div>
+{button(route, download_route(language), STRINGS[language]["download"])}</div></div></section>"""
+
+
+def breadcrumb(route: str, language: str, label: str, parent: tuple[str, str] | None = None) -> str:
+    parts = [f'<a href="{href(route, prefix(language))}">{STRINGS[language]["home"]}</a>']
+    if parent:
+        parts.append(f'<a href="{href(route, parent[0])}">{escape(parent[1])}</a>')
+    parts.append(f'<span aria-current="page">{escape(label)}</span>')
+    return f'<nav class="breadcrumb" aria-label="{loc(language,"Localização","Breadcrumb")}">' + '<span aria-hidden="true">/</span>'.join(parts) + "</nav>"
+
+
+def homepage(language: str, content: list[dict]) -> Page:
+    route = prefix(language)
+    heading = loc(language, "Cinco calculadoras. Uma só ferramenta.", "Five calculators. One toolkit.")
+    description = loc(language, "Experimente calculadoras financeiras e científicas online. Aprenda RPN, juros compostos, VPL, TIR, amortização e matemática com o RPN Kit.",
+                      "Try financial and scientific calculators online. Learn RPN, compound interest, NPV, IRR, amortization and mathematics with RPN Kit.")
+    body = f"""<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><div class="eyebrow">{loc(language,"CALCULE · APRENDA · PRATIQUE","CALCULATE · LEARN · PRACTICE")}</div>
+<h1>{heading}</h1><p>{loc(language,"Escolha entre cinco modelos de calculadoras financeiras e científicas, teste funções no navegador e encontre guias para os seus estudos e cálculos do dia a dia.","Choose from five financial and scientific calculator models, try functions in your browser, and find guides for everyday calculations and study.")}</p>
+<div class="action-row">{button(route,calculator_index(language),STRINGS[language]["test"])}{button(route,download_route(language),STRINGS[language]["download"],"secondary")}</div>
+<p class="subtle-note">{loc(language,"Aplicativo independente. Nenhum cadastro é necessário para experimentar as calculadoras do site.","Independent application. No sign-up is required to try the website calculators.")}</p>
+</div><div class="hero-art" aria-label="{loc(language,"Prévias de calculadoras do aplicativo RPN Kit","RPN Kit app calculator previews")}">
+<span class="hero-art-label">RPN KIT · 01–05</span>
+<div class="device back">{cover(route,"profiles.webp",loc(language,"Prévia Scientific 991","Scientific 991 preview"),480,1044,True)}</div>
+<div class="device front">{cover(route,"platinum.webp",loc(language,"Prévia HP 12C Platinum","HP 12C Platinum preview"),480,1044,True)}</div>
+<span class="hero-art-caption">{loc(language,"Prévias reais do app","Actual app previews")}</span>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div class="section-intro">
+<h2>{loc(language,"Escolha sua calculadora","Choose your calculator")}</h2>
+<p>{loc(language,"Do valor futuro de uma aplicação a funções científicas, encontre o modelo adequado para o seu cálculo.","From the future value of an investment to scientific functions, choose the model suited to your calculation.")}</p></div>
+<a class="text-link" href="{href(route, calculator_index(language))}">{STRINGS[language]["all_calculators"]} →</a></div>
+{model_cards(route,language)}</div></section>
+<section class="section alt"><div class="wrap"><div class="section-head"><div class="section-intro">
+<h2>{loc(language,"Aprenda na prática","Learn by doing")}</h2>
+<p>{loc(language,"Guias passo a passo com exemplos numéricos e explicações originais.","Step-by-step guides with numeric examples and original explanations.")}</p></div>
+<a class="text-link" href="{href(route,guide_index(language))}">{STRINGS[language]["all_guides"]} →</a></div>
+{article_cards(route,language,content,3)}</div></section>
+{download_banner(route,language)}
+<div class="brand-strip"><div class="wrap"><span class="mark" aria-hidden="true"></span><span>{STRINGS[language]["independent"]}</span></div></div>"""
+    return Page(route,prefix(other(language)),language,loc(language,"RPN Kit | Calculadoras financeiras e científicas online","RPN Kit | Financial and scientific calculators online"),description,heading,body)
+
+
+def calculator_list(language: str) -> Page:
+    route=calculator_index(language)
+    heading=loc(language,"Calculadoras online","Online calculators")
+    description=loc(language,"Teste os cinco modelos de calculadora do RPN Kit: HP 12C, HP 12C Platinum, HP 15C, BA II Plus e Scientific 991.","Try the five RPN Kit calculator models: HP 12C, HP 12C Platinum, HP 15C, BA II Plus and Scientific 991.")
+    body=f"""<div class="wrap list-page">{breadcrumb(route,language,heading)}
+<section class="inner-hero"><h1>{heading}</h1><p>{description}</p></section>{model_cards(route,language)}
+<p class="notice">{STRINGS[language]["independent"]}</p></div>{download_banner(route,language)}"""
+    return Page(route,calculator_index(other(language)),language,heading+" | RPN Kit",description,heading,body)
+
+
+def calculator_page(language: str, model, content: list[dict]) -> Page:
+    route=model_route(language,model.key)
+    heading=loc(language,model.name+" online",model.name+" online")
+    description=loc(language,f"Teste {model.name} no navegador. {localized(model.description,language)}",f"Try {model.name} in your browser. {localized(model.description,language)}")
+    brief=STRINGS[language]
+    bullets="".join(f"<li>{escape(item)}</li>" for item in localized(model.capabilities, language))
+    body=f"""<div class="wrap">{breadcrumb(route,language,model.name,(calculator_index(language),brief["calculators"]))}
+<div class="model-layout"><div class="inner-hero model-intro"><div class="model-identifier">{cover(route,model.icon,"",62,62)}<span class="pill">{escape(localized(model.label,language))}</span></div>
+<h1>{heading}</h1><p>{escape(localized(model.description,language))}</p></div>
+<div class="model-info">
+<h2>{brief["model_functions"]}</h2><ul class="feature-list">{bullets}</ul>
+<div class="example"><h3>{brief["example"]}</h3><p>{escape(localized(model.demonstration,language))}</p>
+<code>{escape(model.sequence)}</code><div>{brief["result"]}: <strong>{escape(model.result)}</strong></div></div>
+<h2>{loc(language,"Use com confiança","Use responsibly")}</h2>
+<p>{brief["preview_notice"]} {brief["education"]}</p>
+<p>{brief["independent"]}</p>{button(route,download_route(language),brief["download"])}
+</div><aside class="calculator-container"><div class="calculator-shell" style="--model-accent:{model.accent}">
+<div class="calculator-shell-head"><strong>{escape(model.name)}</strong><span>{brief["online_preview"]}</span></div>
+<div data-calculator-model="{model.key}" class="calculator-mount">
+<div class="calculator-fallback">{brief["no_js"]}</div>
+</div><noscript><p class="no-js-note">{brief["no_js"]}</p></noscript>
+</div><p class="calculator-disclaimer">{brief["preview_notice"]}</p></aside></div></div>
+<section class="section alt"><div class="wrap"><h2>{brief["other_models"]}</h2>{model_cards(route,language,model.key)}</div></section>
+<section class="section"><div class="wrap"><h2>{brief["learn"]}</h2>{article_cards(route,language,content,3)}</div></section>"""
+    return Page(route,model_route(other(language),model.key),language,heading+loc(language,": calculadora "+localized(model.label,language).lower(),": "+localized(model.label,language)+" calculator")+" | RPN Kit",description,heading,body,"calculator",True)
+
+
+def guide_list(language: str, content: list[dict]) -> Page:
+    route=guide_index(language)
+    heading=loc(language,"Guias de calculadoras","Calculator guides")
+    description=loc(language,"Aprenda a usar calculadoras financeiras e científicas: RPN, juros, amortização, VPL, TIR e funções matemáticas.","Learn to use financial and scientific calculators: RPN, interest, amortization, NPV, IRR and mathematical functions.")
+    body=f"""<div class="wrap list-page">{breadcrumb(route,language,heading)}<div class="inner-hero"><div class="eyebrow">RPN Kit · {STRINGS[language]["guides"]}</div><h1>{heading}</h1><p>{description}</p></div>
+{article_cards(route,language,content)}<p class="notice">{STRINGS[language]["education"]}</p></div>"""
+    return Page(route,guide_index(other(language)),language,heading+" | RPN Kit",description,heading,body)
+
+
+def download_page(language: str) -> Page:
+    route=download_route(language)
+    heading=loc(language,"Baixe o RPN Kit","Get RPN Kit")
+    description=loc(language,"Encontre o RPN Kit para Android e iOS e leve suas calculadoras financeiras e científicas no celular.","Find RPN Kit for Android and iOS and carry financial and scientific calculators on your phone.")
+    text=STRINGS[language]
+    app_link=(f'<a class="button primary" href="{escape(APP_STORE_URL,quote=True)}" rel="noopener noreferrer">App Store ↗</a>'
+              if APP_STORE_URL else f'<span class="pill">{loc(language,"Em preparação","Coming soon")}</span><p>{text["release_state"]}</p>')
+    body=f"""<div class="wrap list-page">{breadcrumb(route,language,heading)}<div class="inner-hero"><h1>{heading}</h1><p>{description}</p>
+{cover(route,"platinum-icon.webp","RPN Kit",104,104,True)}</div>
+<div class="store-list"><section class="store-card"><h2>Android</h2><p>{loc(language,"Abra a página de detalhes da Google Play para consultar a disponibilidade do RPN Kit.","Open the Google Play details page to check RPN Kit availability.")}</p>
+<a class="button primary" href="{PLAY_URL}" rel="noopener noreferrer">Google Play ↗</a></section>
+<section class="store-card"><h2>iPhone / iPad</h2>{app_link}</section></div><p class="notice">{text["store_notice"]} {text["independent"]}</p>
+<div class="action-row">{button(route,calculator_index(language),text["test"],"secondary")}</div></div>"""
+    return Page(route,download_route(other(language)),language,heading+" | RPN Kit",description,heading,body)
+
+
+def authored_page(document: dict) -> Page:
+    language=document["lang"]
+    kind=document["kind"]
+    heading=document["heading"]
+    route=content_route(language,kind,document["slug"])
+    alternate=content_route(other(language),kind,document["alternateSlug"])
+    parent=(guide_index(language),STRINGS[language]["guides"]) if kind=="article" else None
+    label=loc(language,"Guia prático","Practical guide") if kind=="article" else loc(language,"Informação legal","Legal information")
+    body=f"""<div class="wrap">{breadcrumb(route,language,heading,parent)}
+<article class="article"><div class="eyebrow">{label} · RPN Kit</div><h1>{escape(heading)}</h1>
+<p class="article-intro">{escape(document["description"])}</p>{document["html"]}</article></div>"""
+    if kind=="article":
+        body+=f"""<section class="section alt"><div class="wrap"><h2>{loc(language,"Pratique com as calculadoras","Practice with the calculators")}</h2>{model_cards(route,language)}</div></section>"""
+    return Page(route,alternate,language,document["title"],document["description"],heading,body,kind)
+
+
+def build() -> None:
+    source=ROOT/"content/pages.json"
+    content=json.loads(source.read_text(encoding="utf-8")) if source.exists() else []
+    if not content:
+        print("Draft generation: authored content pending.")
+    pages=[]
+    for language in LANGUAGES:
+        pages.extend((homepage(language,content),calculator_list(language),guide_list(language,content),download_page(language)))
+        pages.extend(calculator_page(language,model,content) for model in MODELS)
+    pages.extend(authored_page(document) for document in content)
+    routes={page.route for page in pages}
+    assert len(routes)==len(pages),"Duplicate route"
+    if content:
+        assert all(page.alternate in routes for page in pages),"Missing alternate route"
+    OUTPUT.mkdir(exist_ok=True)
+    shutil.copytree(ROOT/"assets",OUTPUT/"assets",dirs_exist_ok=True)
+    for page in pages:
+        directory=OUTPUT/page.route
+        directory.mkdir(parents=True,exist_ok=True)
+        (directory/"index.html").write_text(render(page),encoding="utf-8")
+    xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    for page in pages:
+        pt=url(page.route if page.language=="pt-BR" else page.alternate)
+        en=url(page.route if page.language=="en" else page.alternate)
+        xml+=f'<url><loc>{escape(url(page.route))}</loc><xhtml:link rel="alternate" hreflang="pt-BR" href="{escape(pt,quote=True)}"/><xhtml:link rel="alternate" hreflang="en" href="{escape(en,quote=True)}"/></url>\n'
+    (OUTPUT/"sitemap.xml").write_text(xml+"</urlset>\n",encoding="utf-8")
+    (OUTPUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n",encoding="utf-8")
+    (OUTPUT/".nojekyll").write_text("",encoding="utf-8")
+    (OUTPUT/"404.html").write_text(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 | RPN Kit</title><link rel="stylesheet" href="{url("assets/site.css")}"></head><body><main class="wrap page-404"><h1>Página não encontrada</h1><p>Page not found.</p><a class="button primary" href="{SITE_URL}">RPN Kit →</a></main></body></html>',encoding="utf-8")
+    print(f"Rendered {len(pages)} indexable HTML pages, {len(content)} authored pages, sitemap and robots.txt.")
+
+
+if __name__ == "__main__":
+    build()

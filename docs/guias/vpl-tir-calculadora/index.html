@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>VPL e TIR: calcule o retorno de investimentos | RPN Kit</title>
+<meta name="description" content="Aprenda Valor Presente Líquido e Taxa Interna de Retorno com fluxo de caixa original, exemplos de teclas e interpretação.">
+<link rel="canonical" href="https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/">
+<link rel="alternate" hreflang="pt-BR" href="https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/">
+<link rel="alternate" hreflang="en" href="https://sampaio-tech.github.io/calc-legal-docs/en/guides/npv-irr-investment-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/">
+<link rel="icon" type="image/png" href="../../assets/images/favicon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RPN Kit">
+<meta property="og:title" content="VPL e TIR: calcule o retorno de investimentos | RPN Kit">
+<meta property="og:description" content="Aprenda Valor Presente Líquido e Taxa Interna de Retorno com fluxo de caixa original, exemplos de teclas e interpretação.">
+<meta property="og:url" content="https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/">
+<meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"VPL e TIR: calcule o retorno de investimentos | RPN Kit","description":"Aprenda Valor Presente Líquido e Taxa Interna de Retorno com fluxo de caixa original, exemplos de teclas e interpretação.","url":"https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/"},"headline":"VPL e TIR: como analisar uma sequência de fluxos de caixa","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp"}},"mainEntityOfPage":"https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a>
+<nav class="nav-links" aria-label="Navegação principal">
+<a href="../../calculadoras/">Calculadoras</a>
+<a href="../">Guias</a>
+<a href="../../privacy-policy/">Política de Privacidade</a>
+</nav>
+<div class="nav-utility">
+<a class="nav-language" hreflang="en" lang="en" href="../../en/guides/npv-irr-investment-calculator/" aria-label="English">◎ EN</a>
+<a class="button light small" href="../../baixar/">Baixar o app <span class="arrow" aria-hidden="true">↗</span></a>
+</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Localização"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Guias</a><span aria-hidden="true">/</span><span aria-current="page">VPL e TIR: como analisar uma sequência de fluxos de caixa</span></nav>
+<article class="article"><div class="eyebrow">Guia prático · RPN Kit</div><h1>VPL e TIR: como analisar uma sequência de fluxos de caixa</h1>
+<p class="article-intro">Aprenda Valor Presente Líquido e Taxa Interna de Retorno com fluxo de caixa original, exemplos de teclas e interpretação.</p><p>O Valor Presente Líquido (VPL) expressa os fluxos de caixa futuros em valores de hoje, utilizando uma taxa de desconto escolhida. A Taxa Interna de Retorno (TIR) é uma taxa que torna o VPL de uma sequência de fluxos igual a zero. Ambos os métodos estão disponíveis nos modelos financeiros compatíveis do RPN Kit.</p>
+<h2>Exemplo: desembolso de R$ 5.000 e três recebimentos de R$ 2.200</h2>
+<p>Imagine uma saída de R$ 5.000 hoje e três entradas iguais de R$ 2.200, no fim dos próximos três anos. Use uma taxa de desconto de 10% ao ano e suponha que não haja outros pagamentos, tarifas ou tributos.</p>
+<table><thead><tr><th scope="col">Período</th><th scope="col">Fluxo de caixa</th></tr></thead><tbody><tr><th scope="row">0</th><td>−R$ 5.000</td></tr><tr><th scope="row">1</th><td>R$ 2.200</td></tr><tr><th scope="row">2</th><td>R$ 2.200</td></tr><tr><th scope="row">3</th><td>R$ 2.200</td></tr></tbody></table>
+<p>A fórmula é <code>VPL = soma(CF_t / (1 + taxa)^t)</code> para os períodos t de zero a três. Descontando cada fluxo, obtemos VPL de aproximadamente R$ 471,07. A taxa que leva esse VPL a zero, calculada numericamente, é de aproximadamente 15,28% ao ano.</p>
+<h2>Calcule no estilo HP 12C em RPN</h2>
+<p>Em uma nova sessão, com os registros de fluxo de caixa limpos, insira R$ 5.000 negativos como CF0, R$ 2.200 como primeiro recebimento e frequência de três repetições. No estilo clássico, as funções azuis CF0, CFj e Nj ficam associadas às teclas principais correspondentes. A sequência é:</p>
+<p><code>5000 CHS g PV 2200 g PMT 3 g FV 10 i f PV</code></p>
+<p>A função dourada NPV (VPL) apresenta o total descontado. Com os mesmos fluxos, <code>f FV</code> acessa a IRR (TIR). No estilo BA II Plus, insira os fluxos na planilha de fluxo de caixa, confirme valores e frequência e utilize a planilha de NPV ou IRR com CPT, conforme a função escolhida.</p>
+<h2>Como interpretar os resultados?</h2>
+<ul><li>VPL positivo para uma taxa de desconto indica que, sob aquelas hipóteses, as entradas descontadas superam as saídas descontadas. Não garante lucro.</li><li>A TIR considera que os intervalos entre entradas correspondem ao período da taxa apresentada. Fluxos com padrões de sinais não convencionais podem ter múltiplas TIRs ou nenhuma solução real utilizável.</li><li>Não compare projetos somente pela TIR quando seus valores, prazos, riscos ou necessidades de capital forem diferentes.</li></ul>
+<p>Utilize previsões e taxas adequadas à decisão e confira resultados importantes por um método independente. O exemplo é educacional, não uma recomendação. A demonstração no navegador pode oferecer menos funções que o aplicativo móvel.</p></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">
+<div class="card-top"><img src="../../assets/images/classic-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 12C</h3><div class="model-tag">Financeira · RPN</div></div>
+<p>Calcule juros, pagamentos e investimentos com a lógica RPN clássica e registros financeiros separados.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#d6d8da" href="../../calculadoras/hp-12c-platinum/">
+<div class="card-top"><img src="../../assets/images/platinum-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 12C Platinum</h3><div class="model-tag">Financeira · RPN e ALG</div></div>
+<p>Explore as funções financeiras e alterne entre notação RPN e entrada algébrica.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#9ebbcf" href="../../calculadoras/hp-15c/">
+<div class="card-top"><img src="../../assets/images/scientific-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>HP 15C</h3><div class="model-tag">Científica · RPN</div></div>
+<p>Uma calculadora científica em RPN para matemática, engenharia e programação de operações.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#c6ad55" href="../../calculadoras/ba-ii-plus/">
+<div class="card-top"><img src="../../assets/images/business-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>BA II Plus</h3><div class="model-tag">Financeira · CPT</div></div>
+<p>Use planilhas financeiras para analisar pagamentos, fluxo de caixa e outras decisões de negócio.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a><a class="model-card" style="--model-accent:#b9a9d6" href="../../calculadoras/scientific-991/">
+<div class="card-top"><img src="../../assets/images/profiles-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
+<div><div class="accent" aria-hidden="true"></div><h3>Scientific 991</h3><div class="model-tag">Científica · Expressões</div></div>
+<p>Veja expressões matemáticas, escolha perfis de teclado e use ferramentas científicas para estudar.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+</a></div></div></section></main>
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a><p>Calculadoras financeiras e científicas para estudar, praticar e calcular.</p>
+<p>Conteúdo educativo, não constitui aconselhamento financeiro, fiscal ou profissional.</p><p>RPN Kit é um aplicativo independente. Não é afiliado, patrocinado, aprovado ou endossado pela HP, Texas Instruments, Casio ou qualquer outro fabricante ou aplicativo de terceiros. As marcas e nomes de modelos pertencem aos respectivos titulares e são usados apenas para identificar os tipos de calculadora.</p></div>
+<div><h3>Calculadoras</h3><a href="../../calculadoras/hp-12c/">HP 12C</a><a href="../../calculadoras/hp-12c-platinum/">HP 12C Platinum</a><a href="../../calculadoras/hp-15c/">HP 15C</a><a href="../../calculadoras/ba-ii-plus/">BA II Plus</a><a href="../../calculadoras/scientific-991/">Scientific 991</a></div>
+<div><h3>RPN Kit</h3>
+<a href="../">Guias</a>
+<a href="../../baixar/">Baixar o app</a>
+<a href="../../privacy-policy/">Política de Privacidade</a>
+<a href="../../terms-of-use/">Termos de Uso</a>
+<a href="mailto:anasampaiodev@gmail.com">Contato</a></div>
+</div><div class="footer-bottom"><span>© 2026 RPN Kit</span><span>Aplicativo e site independentes.</span></div></div></footer></body>
+</html>

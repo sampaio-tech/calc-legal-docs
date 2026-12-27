@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+.dart_tool/
+node_modules/
+.preview/
