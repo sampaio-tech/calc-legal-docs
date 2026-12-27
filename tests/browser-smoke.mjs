@@ -2,8 +2,25 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtemp, readFile, rm, writeFile, mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {extname, join, resolve} from 'node:path';
+import {createServer} from 'node:http';
+
+
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp'};
+const server=createServer(async(request,response)=>{
+  const path=new URL(request.url,'http://localhost').pathname;
+  const file=resolve('docs',path.slice('/calc-legal-docs/'.length)+(path.endsWith('/')?'index.html':''));
+  if (!path.startsWith('/calc-legal-docs/') || !file.startsWith(resolve('docs')+'/')) return response.writeHead(404).end();
+  try {
+    const content=await readFile(file);
+    response.writeHead(200,{'content-type':types[extname(file)] || 'application/octet-stream'}).end(content);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const pageUrl=route=>new URL(route.replace(/\/?$/,'/').replace(/^\//,''),'http://127.0.0.1:'+server.address().port+'/calc-legal-docs/').href;
+
 
 const executable=process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const profile=await mkdtemp(join(tmpdir(),'rpn-kit-browser-'));
@@ -55,13 +72,14 @@ try {
   }
   async function screen(name) {
     if (!screenshots) return;
+    await evaluate(`Promise.all([...document.images].filter(image=>image.getBoundingClientRect().top<innerHeight).map(image=>image.decode())).then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))))`);
     await mkdir(screenshots,{recursive:true});
     const capture=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
     await writeFile(join(screenshots,name+'.png'),Buffer.from(capture.data,'base64'));
   }
   async function navigate(route,width,height) {
     await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600,screenWidth:width,screenHeight:height});
-    const url=pathToFileURL(resolve('docs',route,'index.html')).href;
+    const url=pageUrl(route);
     await command('Page.navigate',{url});
     await waitUntil(()=>evaluate('document.readyState==="complete" && location.href==='+JSON.stringify(url)));
     assert.equal(await evaluate('document.querySelectorAll("h1").length'),1,route);
@@ -95,8 +113,102 @@ try {
   await navigate('privacy-policy',390,844);
   assert.ok(await evaluate('document.body.textContent.includes("não coleta dados pessoais")'));
   await screen('privacy-mobile');
-  console.log('Browser checks passed: desktop/mobile, all five calculators and privacy policy.');
+  await navigate('',834,1112);
+  await screen('home-tablet');
+  await navigate('guias/como-usar-calculadora-rpn',1440,1000);
+  await screen('guide-desktop');
+  await navigate('guias',834,1112);
+  await screen('guides-tablet');
+  await navigate('calculadoras',390,844);
+  await screen('models-mobile');
+  await navigate('guias/tabela-price-sac',390,844);
+  await screen('article-mobile');
+  await navigate('baixar',390,844);
+  await screen('download-mobile');
+  await navigate('calculadoras/hp-12c',834,1112);
+  await screen('calculator-tablet');
+
+  async function tap(selector) {
+    const point=await evaluate(`(() => {
+      const target=document.querySelector(${JSON.stringify(selector)});
+      target.scrollIntoView({block:'center'});
+      const bounds=target.getBoundingClientRect();
+      return {x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2};
+    })()`);
+    await command('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+    await command('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await sleep(100);
+  }
+  await navigate('',1440,1000);
+  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
+  assert.ok(await evaluate('document.activeElement.matches(".skip-link:focus-visible") && getComputedStyle(document.activeElement).outlineStyle!=="none"'));
+  await command('Emulation.setTouchEmulationEnabled',{enabled:true});
+  await navigate('guias/como-usar-calculadora-rpn',390,844);
+  await tap('.compact-contents summary');
+  await tap('.compact-contents a');
+  await waitUntil(()=>evaluate('location.hash==="#section-1" && document.querySelector("#section-1").getBoundingClientRect().top<100'));
+  await navigate('',390,844);
+  await tap('.compact-nav summary');
+  assert.ok(await evaluate('document.querySelector(".compact-nav").open'));
+  await tap('.compact-nav nav a');
+  await waitUntil(()=>evaluate('!!document.querySelector(".list-page .model-card")'));
+  await tap('.model-card');
+  await waitUntil(()=>evaluate('!!document.querySelector(".calculator-key")'));
+  await tap('.calculator-key[data-command="zero"]');
+  await tap('.calculator-key[data-command="one"]');
+  assert.equal(Number(await evaluate('document.querySelector(".calculator-value").textContent')),1);
+  await tap('.nav-language');
+  await waitUntil(()=>evaluate('document.documentElement.lang==="en" && !!document.querySelector(".calculator-key")'));
+  await command('Emulation.setTouchEmulationEnabled',{enabled:false});
+  function textContrastFailures() {
+    function luminance(values) {
+      const channels=values.slice(0,3).map(value=>value/255).map(value=>value<=0.04045?value/12.92:((value+0.055)/1.055)**2.4);
+      return channels[0]*0.2126+channels[1]*0.7152+channels[2]*0.0722;
+    }
+    const colors=value=>value.match(/[0-9.]+/g).map(Number);
+    function contrast(element) {
+      const foreground=luminance(colors(getComputedStyle(element).color));
+      let surface=element;
+      while (surface && getComputedStyle(surface).backgroundColor==='rgba(0, 0, 0, 0)') surface=surface.parentElement;
+      const background=surface?luminance(colors(getComputedStyle(surface).backgroundColor)):1;
+      return (Math.max(foreground,background)+0.05)/(Math.min(foreground,background)+0.05);
+    }
+    return [...document.querySelectorAll('body *')].filter(element=>
+      element.getClientRects().length && [...element.childNodes].some(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim())
+      && contrast(element)<4.5
+    ).map(element=>element.className+' '+element.textContent.slice(0,15));
+  }
+  const routes=[...(await readFile('docs/sitemap.xml','utf8')).matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname.replace(/^\/calc-legal-docs\//,'').replace(/^\//,''));
+  assert.equal(routes.length,32);
+  for(const width of [390,834,1440]){
+    for(const route of routes){
+      await navigate(route,width,950);
+      if(width===390) assert.deepEqual(await evaluate('('+textContrastFailures.toString()+')()'),[],route+' text contrast');
+      assert.deepEqual(await evaluate(`[...document.querySelectorAll('button,a,summary,h1,.calculator-key-label,.calculator-key-upper,.calculator-key-lower')].filter(element=>element.clientWidth>0 && element.scrollWidth>element.clientWidth+2).map(element=>element.className+' '+element.textContent.slice(0,25))`),[],route+' at '+width);
+    }
+  }
+  await command('Emulation.setScriptExecutionDisabled',{value:true});
+  const pairs=[['guias/como-usar-calculadora-rpn','en/guides/rpn-calculator-basics'],['privacy-policy','en/privacy-policy'],['terms-of-use','en/terms-of-use']];
+  for (const pair of pairs) {
+    for (const route of pair) {
+      const url=pageUrl(route);
+      await command('Page.navigate',{url});
+      const root=await waitUntil(async()=>{
+        const {root}=await command('DOM.getDocument');
+        return root.documentURL===url && (await command('DOM.querySelector',{nodeId:root.nodeId,selector:'.prose h2'})).nodeId && root;
+      });
+      const {outerHTML}=await command('DOM.getOuterHTML',{nodeId:root.nodeId});
+      for(const path of pair) assert.ok(outerHTML.includes('href="https://sampaio-tech.github.io/calc-legal-docs/'+path+'/"'));
+      assert.ok(outerHTML.includes('rel="canonical" href="https://sampaio-tech.github.io/calc-legal-docs/'+route+'/"'));
+      const tree=await command('Accessibility.getFullAXTree');
+      assert.ok(tree.nodes.filter(node=>node.role.value==='heading' && !node.ignored).length>=4);
+      assert.ok(tree.nodes.some(node=>node.role.value==='link' && !node.ignored));
+    }
+  }
+  console.log('Passed 32 routes at 390, 834 and 1440, touch navigation and six script-disabled documents.');
 } finally {
+  server.close();
   if (socket) socket.close();
   browser.kill('SIGTERM');
   await new Promise(resolve=>{if(browser.exitCode!==null) resolve();else browser.once('exit',resolve);});

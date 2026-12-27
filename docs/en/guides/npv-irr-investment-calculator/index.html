@@ -25,52 +25,55 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="wrap nav">
-<a class="brand" href="../../" aria-label="RPN Kit – Home"><img src="../../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a>
-<nav class="nav-links" aria-label="Main navigation">
-<a href="../../calculators/">Calculators</a>
-<a href="../">Guides</a>
-<a href="../../privacy-policy/">Privacy Policy</a>
-</nav>
+<a class="brand" href="../../" aria-label="RPN Kit – Home"><img src="../../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="sync"><span>RPN Kit</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../../calculators/" >Calculators</a><a href="../" aria-current="location">Guides</a><a href="../../privacy-policy/" >Privacy</a></nav>
 <div class="nav-utility">
-<a class="nav-language" hreflang="pt-BR" lang="pt-BR" href="../../../guias/vpl-tir-calculadora/" aria-label="Português do Brasil">◎ PT</a>
-<a class="button light small" href="../../download/">Get the app <span class="arrow" aria-hidden="true">↗</span></a>
-</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Guides</a><span aria-hidden="true">/</span><span aria-current="page">NPV and IRR: how to analyze a series of cash flows</span></nav>
-<article class="article"><div class="eyebrow">Practical guide · RPN Kit</div><h1>NPV and IRR: how to analyze a series of cash flows</h1>
-<p class="article-intro">Understand net present value and internal rate of return using an original cash-flow example, calculator keys, and interpretation.</p><p>Net present value (NPV) expresses future cash flows in today's money using a chosen discount rate. Internal rate of return (IRR) is a rate that makes the NPV of a cash-flow series zero. Both methods are available on supported RPN Kit financial calculator models.</p>
-<h2>Example: an initial cost of 5,000 and three receipts of 2,200</h2>
+<a class="nav-language" hreflang="pt-BR" lang="pt-BR" href="../../../guias/vpl-tir-calculadora/" aria-label="Português do Brasil"><svg class="icon icon-language" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg> PT</a>
+<a class="button light small" href="../../download/">Get the app<svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<details class="compact-nav"><summary aria-label="Main navigation"><svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M5 19 19 5"/></svg></summary>
+<nav aria-label="Main navigation"><a href="../../calculators/" >Calculators</a><a href="../" aria-current="location">Guides</a><a href="../../privacy-policy/" >Privacy</a></nav></details>
+</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><a href="../">Guides</a><svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">NPV and IRR: how to analyze a series of cash flows</span></nav>
+<article class="article"><div class="eyebrow"><svg class="icon icon-cash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18M7 12V4m-3 3 3-3 3 3m7 5v8m-3-3 3 3 3-3"/></svg>Practical guide</div><h1>NPV and IRR: how to analyze a series of cash flows</h1>
+<p class="article-intro">Understand net present value and internal rate of return using an original cash-flow example, calculator keys, and interpretation.</p>
+<div class="reading-layout">
+<nav class="contents" aria-label="On this page"><strong><svg class="icon icon-index" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>On this page</strong><a href="#section-1">Example: an initial cost of 5,000 and three receipts of 2,200</a><a href="#section-2">Calculate with the HP 12C-style RPN model</a><a href="#section-3">Interpret the numbers carefully</a></nav>
+<details class="compact-contents"><summary><svg class="icon icon-index" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>On this page<svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></summary>
+<nav aria-label="On this page"><a href="#section-1">Example: an initial cost of 5,000 and three receipts of 2,200</a><a href="#section-2">Calculate with the HP 12C-style RPN model</a><a href="#section-3">Interpret the numbers carefully</a></nav></details>
+<div class="prose"><p>Net present value (NPV) expresses future cash flows in today's money using a chosen discount rate. Internal rate of return (IRR) is a rate that makes the NPV of a cash-flow series zero. Both methods are available on supported RPN Kit financial calculator models.</p>
+<h2 id="section-1">Example: an initial cost of 5,000 and three receipts of 2,200</h2>
 <p>Imagine an initial cash outflow of 5,000 currency units today and three equal inflows of 2,200 at the ends of the next three years. Use a 10% annual discount rate. Assume no other payments, fees, or taxes.</p>
-<table><thead><tr><th scope="col">Period</th><th scope="col">Cash flow</th></tr></thead><tbody><tr><th scope="row">0</th><td>−5,000</td></tr><tr><th scope="row">1</th><td>2,200</td></tr><tr><th scope="row">2</th><td>2,200</td></tr><tr><th scope="row">3</th><td>2,200</td></tr></tbody></table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Period</th><th scope="col">Cash flow</th></tr></thead><tbody><tr><th scope="row">0</th><td>−5,000</td></tr><tr><th scope="row">1</th><td>2,200</td></tr><tr><th scope="row">2</th><td>2,200</td></tr><tr><th scope="row">3</th><td>2,200</td></tr></tbody></table></div>
 <p>The formula is <code>NPV = sum(CF_t / (1 + rate)^t)</code> for periods t from zero to three. Discounting each cash flow gives an NPV of about 471.07. Solving for the rate that makes NPV zero gives an IRR of approximately 15.28% per year.</p>
-<h2>Calculate with the HP 12C-style RPN model</h2>
+<h2 id="section-2">Calculate with the HP 12C-style RPN model</h2>
 <p>On a fresh session with cash-flow registers cleared, enter 5,000 as a negative CF0, 2,200 as the first receipt, and a repetition count of three. In the classic-style keyboard, the blue functions provide CF0, CFj, and Nj through the corresponding primary keys. The sequence is:</p>
 <p><code>5000 CHS g PV 2200 g PMT 3 g FV 10 i f PV</code></p>
 <p>The gold NPV function returns the discounted total. With the same cash-flow series, <code>f FV</code> invokes IRR. On the BA II Plus-style calculator, enter the series in the cash-flow worksheet, confirm the amounts and frequency, and use the NPV or IRR worksheet with CPT where appropriate.</p>
-<h2>Interpret the numbers carefully</h2>
+<h2 id="section-3">Interpret the numbers carefully</h2>
 <ul><li>A positive NPV under a particular discount rate means discounted inflows exceed discounted outflows under those assumptions. It does not guarantee a profit.</li><li>IRR assumes the time interval between the entries corresponds to the period of the reported rate. An unconventional flow series can have multiple IRRs or no usable real solution.</li><li>Do not compare projects based on IRR alone when their scale, timing, risk or capital requirements differ.</li></ul>
-<p>Use forecasts and discount rates that fit the decision, and independently verify consequential outputs. The example is educational, not a recommendation. The browser preview may support fewer functions than the mobile app.</p></article></div><section class="section alt"><div class="wrap"><h2>Practice with the calculators</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculators/hp-12c/">
-<div class="card-top"><img src="../../../assets/images/classic-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 12C</h3><div class="model-tag">Financial · RPN</div></div>
-<p>Calculate interest, payments and investments using classic RPN and dedicated financial registers.</p><span class="card-link">Try in your browser <span aria-hidden="true">→</span></span>
+<p>Use forecasts and discount rates that fit the decision, and independently verify consequential outputs. The example is educational, not a recommendation. The browser preview may support fewer functions than the mobile app.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Practice with the calculators</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculators/hp-12c/">
+<img src="../../../assets/images/classic-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 12C</h3><div class="model-tag">Financial · RPN</div>
+<p>Calculate interest, payments and investments using classic RPN and dedicated financial registers.</p><span class="card-link">Try in your browser<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#d6d8da" href="../../calculators/hp-12c-platinum/">
-<div class="card-top"><img src="../../../assets/images/platinum-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 12C Platinum</h3><div class="model-tag">Financial · RPN and ALG</div></div>
-<p>Explore financial functions and switch between RPN and algebraic entry.</p><span class="card-link">Try in your browser <span aria-hidden="true">→</span></span>
+<img src="../../../assets/images/platinum-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 12C Platinum</h3><div class="model-tag">Financial · RPN and ALG</div>
+<p>Explore financial functions and switch between RPN and algebraic entry.</p><span class="card-link">Try in your browser<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#9ebbcf" href="../../calculators/hp-15c/">
-<div class="card-top"><img src="../../../assets/images/scientific-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 15C</h3><div class="model-tag">Scientific · RPN</div></div>
-<p>An RPN scientific calculator for mathematics, engineering and programmable operations.</p><span class="card-link">Try in your browser <span aria-hidden="true">→</span></span>
+<img src="../../../assets/images/scientific-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 15C</h3><div class="model-tag">Scientific · RPN</div>
+<p>An RPN scientific calculator for mathematics, engineering and programmable operations.</p><span class="card-link">Try in your browser<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#c6ad55" href="../../calculators/ba-ii-plus/">
-<div class="card-top"><img src="../../../assets/images/business-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>BA II Plus</h3><div class="model-tag">Financial · CPT</div></div>
-<p>Use financial worksheets to analyze payments, cash flows and business calculations.</p><span class="card-link">Try in your browser <span aria-hidden="true">→</span></span>
+<img src="../../../assets/images/business-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">BA II Plus</h3><div class="model-tag">Financial · CPT</div>
+<p>Use financial worksheets to analyze payments, cash flows and business calculations.</p><span class="card-link">Try in your browser<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#b9a9d6" href="../../calculators/scientific-991/">
-<div class="card-top"><img src="../../../assets/images/profiles-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>Scientific 991</h3><div class="model-tag">Scientific · Expressions</div></div>
-<p>Work with mathematical expressions, keyboard profiles and scientific tools for learning.</p><span class="card-link">Try in your browser <span aria-hidden="true">→</span></span>
+<img src="../../../assets/images/profiles-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">Scientific 991</h3><div class="model-tag">Scientific · Expressions</div>
+<p>Work with mathematical expressions, keyboard profiles and scientific tools for learning.</p><span class="card-link">Try in your browser<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a></div></div></section></main>
 <footer class="footer"><div class="wrap">
 <div class="footer-grid">
-<div><a class="brand" href="../../" aria-label="RPN Kit – Home"><img src="../../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a><p>Financial and scientific calculators for learning, practicing and calculating.</p>
+<div><a class="brand" href="../../" aria-label="RPN Kit – Home"><img src="../../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="sync"><span>RPN Kit</span></a><p>Financial and scientific calculators for learning, practicing and calculating.</p>
 <p>Educational content, not financial, tax or professional advice.</p><p>RPN Kit is an independent application. It is not affiliated with, sponsored, approved or endorsed by HP, Texas Instruments, Casio, or any other manufacturer or third-party app. Trademarks and model names belong to their respective owners and are used only to identify calculator types.</p></div>
 <div><h3>Calculators</h3><a href="../../calculators/hp-12c/">HP 12C</a><a href="../../calculators/hp-12c-platinum/">HP 12C Platinum</a><a href="../../calculators/hp-15c/">HP 15C</a><a href="../../calculators/ba-ii-plus/">BA II Plus</a><a href="../../calculators/scientific-991/">Scientific 991</a></div>
 <div><h3>RPN Kit</h3>

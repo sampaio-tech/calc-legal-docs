@@ -25,53 +25,56 @@
 <body>
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
 <header class="topbar"><div class="wrap nav">
-<a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a>
-<nav class="nav-links" aria-label="Navegação principal">
-<a href="../../calculadoras/">Calculadoras</a>
-<a href="../">Guias</a>
-<a href="../../privacy-policy/">Política de Privacidade</a>
-</nav>
+<a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="sync"><span>RPN Kit</span></a>
+<nav class="nav-links" aria-label="Navegação principal"><a href="../../calculadoras/" >Calculadoras</a><a href="../" aria-current="location">Guias</a><a href="../../privacy-policy/" >Privacidade</a></nav>
 <div class="nav-utility">
-<a class="nav-language" hreflang="en" lang="en" href="../../en/guides/compound-interest-calculator/" aria-label="English">◎ EN</a>
-<a class="button light small" href="../../baixar/">Baixar o app <span class="arrow" aria-hidden="true">↗</span></a>
-</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Localização"><a href="../../">Início</a><span aria-hidden="true">/</span><a href="../">Guias</a><span aria-hidden="true">/</span><span aria-current="page">Juros compostos e valor do dinheiro no tempo</span></nav>
-<article class="article"><div class="eyebrow">Guia prático · RPN Kit</div><h1>Juros compostos e valor do dinheiro no tempo</h1>
-<p class="article-intro">Aprenda juros compostos nas teclas financeiras TVM, calcule um valor futuro e evite erros de unidades e períodos.</p><p>Nos juros compostos, os juros incidem sobre o saldo do período anterior, incluindo rendimentos já acumulados. Os estilos HP 12C, HP 12C Platinum e BA II Plus do RPN Kit incluem funções de valor do dinheiro no tempo (TVM) para encontrar uma variável quando as demais são conhecidas.</p>
-<h2>O que significam os registros financeiros?</h2>
+<a class="nav-language" hreflang="en" lang="en" href="../../en/guides/compound-interest-calculator/" aria-label="English"><svg class="icon icon-language" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z"/></svg> EN</a>
+<a class="button light small" href="../../baixar/">Baixar o app<svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<details class="compact-nav"><summary aria-label="Navegação principal"><svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg><svg class="icon icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M5 19 19 5"/></svg></summary>
+<nav aria-label="Navegação principal"><a href="../../calculadoras/" >Calculadoras</a><a href="../" aria-current="location">Guias</a><a href="../../privacy-policy/" >Privacidade</a></nav></details>
+</div></div></header><main id="main"><div class="wrap"><nav class="breadcrumb" aria-label="Localização"><a href="../../">Início</a><svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><a href="../">Guias</a><svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Juros compostos e valor do dinheiro no tempo</span></nav>
+<article class="article"><div class="eyebrow"><svg class="icon icon-growth" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M6 16q9-2 14-12M13 5l7-1 1 7"/></svg>Guia prático</div><h1>Juros compostos e valor do dinheiro no tempo</h1>
+<p class="article-intro">Aprenda juros compostos nas teclas financeiras TVM, calcule um valor futuro e evite erros de unidades e períodos.</p>
+<div class="reading-layout">
+<nav class="contents" aria-label="Nesta página"><strong><svg class="icon icon-index" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>Nesta página</strong><a href="#section-1">O que significam os registros financeiros?</a><a href="#section-2">Exemplo: R$ 1.500 a 0,8% ao mês durante 18 meses</a><a href="#section-3">Taxa e período precisam utilizar a mesma unidade</a><a href="#section-4">E quando há contribuições recorrentes?</a></nav>
+<details class="compact-contents"><summary><svg class="icon icon-index" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>Nesta página<svg class="icon icon-next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></summary>
+<nav aria-label="Nesta página"><a href="#section-1">O que significam os registros financeiros?</a><a href="#section-2">Exemplo: R$ 1.500 a 0,8% ao mês durante 18 meses</a><a href="#section-3">Taxa e período precisam utilizar a mesma unidade</a><a href="#section-4">E quando há contribuições recorrentes?</a></nav></details>
+<div class="prose"><p>Nos juros compostos, os juros incidem sobre o saldo do período anterior, incluindo rendimentos já acumulados. Os estilos HP 12C, HP 12C Platinum e BA II Plus do RPN Kit incluem funções de valor do dinheiro no tempo (TVM) para encontrar uma variável quando as demais são conhecidas.</p>
+<h2 id="section-1">O que significam os registros financeiros?</h2>
 <ul><li><code>n</code> ou <code>N</code>: quantidade de períodos.</li><li><code>i</code> ou <code>I/Y</code>: taxa de juros, conforme a convenção periódica ou anual do modelo.</li><li><code>PV</code>: valor presente, ou montante inicial.</li><li><code>PMT</code>: pagamento ou contribuição recorrente.</li><li><code>FV</code>: valor futuro, ou montante final.</li></ul>
-<h2>Exemplo: R$ 1.500 a 0,8% ao mês durante 18 meses</h2>
+<h2 id="section-2">Exemplo: R$ 1.500 a 0,8% ao mês durante 18 meses</h2>
 <p>Considere uma aplicação única de R$ 1.500, capitalização mensal constante de 0,8%, sem contribuições adicionais, tarifas ou tributos. A fórmula é <code>FV = PV × (1 + taxa)^n</code>, usando o capital positivo e a taxa decimal 0,008. O montante final calculado independentemente é aproximadamente R$ 1.731,33.</p>
 <p>Em uma nova sessão RPN no estilo HP 12C, com os registros financeiros limpos, a sequência é:</p>
 <p><code>18 n 0,8 i 1500 CHS PV 0 PMT FV</code></p>
 <p>O valor presente negativo representa o dinheiro desembolsado inicialmente. O valor futuro positivo representa o dinheiro recebido depois. A calculadora financeira espera consistência de sinais: entradas e saídas de dinheiro devem ter sinais opostos.</p>
-<h2>Taxa e período precisam utilizar a mesma unidade</h2>
+<h2 id="section-3">Taxa e período precisam utilizar a mesma unidade</h2>
 <p>Se a taxa é mensal, o prazo também precisa estar em meses. Taxa nominal anual e taxa efetiva anual não são a mesma coisa: 0,8% a cada mês implica uma taxa efetiva anual de aproximadamente 10,03%, e não simplesmente 9,6%. O estilo BA II Plus pode utilizar frequências de pagamento e capitalização; ajuste-as conforme o fluxo de caixa.</p>
-<h2>E quando há contribuições recorrentes?</h2>
+<h2 id="section-4">E quando há contribuições recorrentes?</h2>
 <p>Uma contribuição no fim do período não rende juros adicionais até a data final daquele período. Se a contribuição ocorrer no início, ela rende por mais um período. O ajuste BEGIN/END controla essa hipótese nos modelos compatíveis.</p>
-<p>Para avaliar investimentos reais, utilize as taxas, tributos, tarifas e datas contratados. Os números hipotéticos não são previsões de rentabilidade. A demonstração no navegador pode oferecer menos funções que o aplicativo móvel.</p></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">
-<div class="card-top"><img src="../../assets/images/classic-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 12C</h3><div class="model-tag">Financeira · RPN</div></div>
-<p>Calcule juros, pagamentos e investimentos com a lógica RPN clássica e registros financeiros separados.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+<p>Para avaliar investimentos reais, utilize as taxas, tributos, tarifas e datas contratados. Os números hipotéticos não são previsões de rentabilidade. A demonstração no navegador pode oferecer menos funções que o aplicativo móvel.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">
+<img src="../../assets/images/classic-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 12C</h3><div class="model-tag">Financeira · RPN</div>
+<p>Calcule juros, pagamentos e investimentos com a lógica RPN clássica e registros financeiros separados.</p><span class="card-link">Testar no navegador<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#d6d8da" href="../../calculadoras/hp-12c-platinum/">
-<div class="card-top"><img src="../../assets/images/platinum-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 12C Platinum</h3><div class="model-tag">Financeira · RPN e ALG</div></div>
-<p>Explore as funções financeiras e alterne entre notação RPN e entrada algébrica.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+<img src="../../assets/images/platinum-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 12C Platinum</h3><div class="model-tag">Financeira · RPN e ALG</div>
+<p>Explore as funções financeiras e alterne entre notação RPN e entrada algébrica.</p><span class="card-link">Testar no navegador<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#9ebbcf" href="../../calculadoras/hp-15c/">
-<div class="card-top"><img src="../../assets/images/scientific-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>HP 15C</h3><div class="model-tag">Científica · RPN</div></div>
-<p>Uma calculadora científica em RPN para matemática, engenharia e programação de operações.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+<img src="../../assets/images/scientific-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">HP 15C</h3><div class="model-tag">Científica · RPN</div>
+<p>Uma calculadora científica em RPN para matemática, engenharia e programação de operações.</p><span class="card-link">Testar no navegador<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#c6ad55" href="../../calculadoras/ba-ii-plus/">
-<div class="card-top"><img src="../../assets/images/business-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>BA II Plus</h3><div class="model-tag">Financeira · CPT</div></div>
-<p>Use planilhas financeiras para analisar pagamentos, fluxo de caixa e outras decisões de negócio.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+<img src="../../assets/images/business-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">BA II Plus</h3><div class="model-tag">Financeira · CPT</div>
+<p>Use planilhas financeiras para analisar pagamentos, fluxo de caixa e outras decisões de negócio.</p><span class="card-link">Testar no navegador<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a><a class="model-card" style="--model-accent:#b9a9d6" href="../../calculadoras/scientific-991/">
-<div class="card-top"><img src="../../assets/images/profiles-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span class="arrow" aria-hidden="true">↗</span></div>
-<div><div class="accent" aria-hidden="true"></div><h3>Scientific 991</h3><div class="model-tag">Científica · Expressões</div></div>
-<p>Veja expressões matemáticas, escolha perfis de teclado e use ferramentas científicas para estudar.</p><span class="card-link">Testar no navegador <span aria-hidden="true">→</span></span>
+<img src="../../assets/images/profiles-icon.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
+<h3 class="model-name">Scientific 991</h3><div class="model-tag">Científica · Expressões</div>
+<p>Veja expressões matemáticas, escolha perfis de teclado e use ferramentas científicas para estudar.</p><span class="card-link">Testar no navegador<svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
 </a></div></div></section></main>
 <footer class="footer"><div class="wrap">
 <div class="footer-grid">
-<div><a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="async"><span>RPN Kit</span></a><p>Calculadoras financeiras e científicas para estudar, praticar e calcular.</p>
+<div><a class="brand" href="../../" aria-label="RPN Kit – Início"><img src="../../assets/images/platinum-icon.webp" alt="" width="35" height="35" fetchpriority="high" decoding="sync"><span>RPN Kit</span></a><p>Calculadoras financeiras e científicas para estudar, praticar e calcular.</p>
 <p>Conteúdo educativo, não constitui aconselhamento financeiro, fiscal ou profissional.</p><p>RPN Kit é um aplicativo independente. Não é afiliado, patrocinado, aprovado ou endossado pela HP, Texas Instruments, Casio ou qualquer outro fabricante ou aplicativo de terceiros. As marcas e nomes de modelos pertencem aos respectivos titulares e são usados apenas para identificar os tipos de calculadora.</p></div>
 <div><h3>Calculadoras</h3><a href="../../calculadoras/hp-12c/">HP 12C</a><a href="../../calculadoras/hp-12c-platinum/">HP 12C Platinum</a><a href="../../calculadoras/hp-15c/">HP 15C</a><a href="../../calculadoras/ba-ii-plus/">BA II Plus</a><a href="../../calculadoras/scientific-991/">Scientific 991</a></div>
 <div><h3>RPN Kit</h3>
