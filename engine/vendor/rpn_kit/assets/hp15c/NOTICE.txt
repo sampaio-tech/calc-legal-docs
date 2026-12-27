@@ -1,0 +1,8 @@
+RPN Kit includes an adapted version of Greg Hewgill's HP-15C emulator.
+https://github.com/ghewgill/hp15c/tree/b277886e2007933bf7fbe914418ef40eace3dac1/common
+See LICENSE for the emulator, README.txt for the JAMA port and sprintf.js
+for the bundled BSD notice. Whitespace was normalized.
+hp15c.js is modified for execution limits, memory sizing, instruction byte counts, program storage, decimal labels,
+real arithmetic bounds, hyperbolic functions, rounding, input limits, error handling, guarded secant and parabolic SOLVE steps, branching, numerical workspace and return limits,
+recursion checks, zero-pivot adjustment for matrix inversion, Romberg integration, uncertainty, pause, single-step execution, program counter wrap and display integration.
+adapter.js is the RPN Kit bridge and accounts for temporary workspace.
