@@ -69,13 +69,50 @@
       .replaceAll('\\angle', '∠');
   }
 
-  function keyTone(key) {
-    if (['f', 'SHIFT', '2ND'].includes(key.label)) return 'calculator-key--gold';
-    if (['g', 'ALPHA'].includes(key.label)) return 'calculator-key--blue';
-    if (['+', '−', '×', '÷', '=', 'ENTER', 'CPT'].includes(key.label)) {
-      return 'calculator-key--operator';
+  const financialOrder = [
+    0,1,2,3,4,16,20,21,22,23, 5,6,7,8,9,17,25,26,27,28,
+    29,14,12,13,18,15,30,31,32,33, 19,24,10,11,34,35,36,37
+  ];
+  const landscapeOrder = {
+    hp12c: financialOrder,
+    'hp12c-platinum': financialOrder,
+    hp15c: [
+      0,1,2,3,4,29,20,21,22,23, 5,6,7,8,9,16,25,26,27,28,
+      10,11,12,13,14,15,30,31,32,33, 19,24,17,18,34,35,36,37
+    ],
+    'ba-ii-plus': [
+      0,1,2,3,25,26,27,18, 4,5,6,7,8,30,31,32,23, 9,10,11,12,13,35,36,37,28,
+      14,15,16,17,24,40,41,42,33, 19,20,21,22,29,34,39,38
+    ]
+  };
+
+  function scientificLegend(text) {
+    const symbols = {
+      'asin(': 'sin⁻¹', 'acos(': 'cos⁻¹', 'atan(': 'tan⁻¹', 'diff(': 'd/dx',
+      'sum(': 'Σ', 'cbrt(': '∛', 'root(': 'ⁿ√', '10^': '10ˣ', 'exp(': 'eˣ',
+      store: 'STO', subtract: 'M−', fraction: 'a b/c', 'sd(': 'σ'
+    };
+    return symbols[text] ?? text?.replace(/[(]$/, '');
+  }
+
+  function makeKey(key, scientific) {
+    const button = element('button', 'calculator-key');
+    button.type = 'button';
+    button.dataset.command = key.command;
+    button.dataset.face = key.label;
+    button.setAttribute('aria-label', [key.label, key.upper, key.lower].filter(Boolean).join(', '));
+    const legend = element('span', 'calculator-key-legend');
+    const face = element('span', 'calculator-key-face');
+    const format = text => scientific ? scientificLegend(text) : text;
+    if (key.upper) legend.append(element('span', 'calculator-key-upper', format(key.upper)));
+    face.append(element('span', 'calculator-key-label', key.label));
+    if (key.lower) {
+      (scientific ? legend : face).append(element('span', 'calculator-key-lower', format(key.lower)));
     }
-    return '';
+    if (/^[0-9]$/.test(key.label)) button.classList.add('digit');
+    if (key.label.length >= 4) button.classList.add('compact');
+    button.append(legend, face);
+    return button;
   }
 
   function keyboardCommand(model, key, keys) {
@@ -124,6 +161,13 @@
     const toolbar = element('div', 'calculator-toolbar');
     const reset = element('button', 'calculator-reset', localized('reset'));
     reset.type = 'button';
+    const resetIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    resetIcon.setAttribute('viewBox', '0 0 20 20');
+    resetIcon.setAttribute('aria-hidden', 'true');
+    const arc = document.createElementNS(resetIcon.namespaceURI, 'path');
+    arc.setAttribute('d', 'M3 3v6h6M3.5 8A7 7 0 1 1 4 14');
+    resetIcon.append(arc);
+    reset.prepend(resetIcon);
     const grid = element('div', 'calculator-key-grid');
     grid.dataset.calculatorModel = model;
     const scope = element('p', 'calculator-status', localized('scope'));
@@ -148,7 +192,9 @@
       toolbar.append(label);
     }
     toolbar.append(reset);
-    root.replaceChildren(screen, grid, toolbar, status, scope);
+    const surround = element('div', 'calculator-surround');
+    surround.append(screen);
+    root.replaceChildren(surround, grid, toolbar, status, scope);
 
     function render() {
       indicators.textContent = frame.indicators || '\u00a0';
@@ -183,20 +229,39 @@
       }
     }
 
+    let buttons;
+    let landscape = false;
+    function arrangeKeys() {
+      const active = document.activeElement;
+      const order = landscapeOrder[model];
+      grid.replaceChildren(...(landscape ? order.map(index => buttons[index]) : buttons));
+      if (buttons.includes(active)) active.focus({preventScroll: true});
+    }
+
     function renderKeys() {
-      grid.replaceChildren(...session.keys.map(key => {
-        const button = element('button', 'calculator-key ' + keyTone(key));
-        button.type = 'button';
-        button.dataset.command = key.command;
-        const expandedLabel = [key.label, key.upper, key.lower].filter(Boolean).join(', ');
-        button.setAttribute('aria-label', expandedLabel);
-        const upper = element('span', 'calculator-key-upper', key.upper || '\u00a0');
-        const label = element('span', 'calculator-key-label', key.label);
-        const lower = element('span', 'calculator-key-lower', key.lower || '\u00a0');
-        button.append(upper, label, lower);
+      buttons = session.keys.map(key => {
+        const button = makeKey(key, isScientific);
         button.addEventListener('click', () => update(key.command));
         return button;
-      }));
+      });
+      if (!isScientific) return arrangeKeys();
+      const functions = element('div', 'scientific-functions');
+      const numbers = element('div', 'scientific-numbers');
+      const firstDigit = buttons.findIndex(button => button.dataset.face === '7');
+      functions.append(...buttons.slice(0, firstDigit));
+      numbers.append(...buttons.slice(firstDigit));
+      grid.replaceChildren(functions, numbers);
+    }
+
+    if (!isScientific) {
+      const observer = new ResizeObserver(([entry]) => {
+        const wide = entry.contentRect.width >= 556;
+        if (wide === landscape) return;
+        landscape = wide;
+        grid.classList.toggle('landscape', wide);
+        arrangeKeys();
+      });
+      observer.observe(grid);
     }
 
     function rebuild() {
@@ -222,6 +287,10 @@
       const command = keyboardCommand(model, event.key, session.keys);
       if (command === undefined) return;
       event.preventDefault();
+      const face = buttons.find(button => button.dataset.command === command)?.lastElementChild;
+      if (face && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        face.animate([{transform: 'translateY(2px)', filter: 'brightness(.7)'}, {transform: 'none'}], 145);
+      }
       update(command);
     });
     renderKeys();

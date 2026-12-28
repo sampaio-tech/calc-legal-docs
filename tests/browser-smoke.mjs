@@ -105,7 +105,49 @@ try {
     const value=await evaluate(expression);
     assert.equal(Number(value.replaceAll(',','').trim()),11,slug);
     console.log('browser calculation passed:',slug,value);
-    if (slug==='scientific-991') await screen('scientific-mobile');
+    await evaluate('document.querySelector(".calculator-shell").scrollIntoView({block:"center"})');
+    await screen(slug+'-mobile');
+    if (slug==='scientific-991') {
+      const profiles=await evaluate(`(() => {
+        const select=document.querySelector('.calculator-profile');
+        return [...select.options].map(option=>{
+          select.value=option.value;
+          select.dispatchEvent(new Event('change'));
+          const groups=['.scientific-functions','.scientific-numbers'].map(name=>document.querySelector(name));
+          const columns=groups.map(group=>getComputedStyle(group).gridTemplateColumns.split(' ').length);
+          const count=groups.map(group=>group.childElementCount);
+          const result=Number(${expression});
+          return {profile:select.value,columns,count,result};
+        });
+      })()`);
+      assert.equal(new Set(profiles.map(item=>item.profile)).size,58);
+      for(const item of profiles){
+        assert.deepEqual(item.columns,[6,5],item.profile);
+        assert.deepEqual(item.count,[28,20],item.profile);
+        assert.equal(item.result,11,item.profile);
+      }
+      console.log('58 scientific profiles verified');
+    }
+    await evaluate('document.querySelector(".calculator-reset").click();document.querySelector(".calculator-preview").focus()');
+    await command('Input.dispatchKeyEvent',{type:'keyDown',key:'7',code:'Digit7',windowsVirtualKeyCode:55});
+    await command('Input.dispatchKeyEvent',{type:'keyUp',key:'7',code:'Digit7',windowsVirtualKeyCode:55});
+    if (slug==="scientific-991") await command("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+    assert.equal(Number(await evaluate('document.querySelector(".calculator-value").textContent')),7,slug);
+    const faces=await evaluate('[...document.querySelectorAll(".calculator-key")].map(key=>key.dataset.face).sort()');
+    await command('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+    await waitUntil(()=>evaluate('document.querySelector(".calculator-key-grid").clientWidth>556'));
+    await evaluate('document.activeElement.blur();window.scrollTo(0,0)');
+    await screen(slug+'-wide');
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".calculator-key")].map(key=>key.dataset.face).sort()'),faces,slug);
+    assert.equal(Number(await evaluate('document.querySelector(".calculator-value").textContent')),7,slug);
+    await evaluate('document.querySelector(".calculator-reset").click()');
+    assert.equal(Number(await evaluate(expression)),11,slug);
+    for (const [width,height] of [[320,680],[667,375],[834,1112]]) {
+      await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+      await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+      assert.deepEqual(await evaluate('[...document.querySelectorAll(".calculator-key")].filter(key=>key.scrollWidth>key.clientWidth+2 || key.clientHeight<44).map(key=>key.dataset.face)'),[],slug+' '+width);
+      assert.deepEqual(await evaluate('[...document.querySelectorAll(".calculator-key")].map(key=>key.dataset.face).sort()'),faces,slug);
+    }
   }
   await navigate('calculadoras/hp-12c',1440,1000);
   await waitUntil(()=>evaluate('document.querySelectorAll(".calculator-key").length>15'));
@@ -119,6 +161,14 @@ try {
   await screen('guide-desktop');
   await navigate('guias',834,1112);
   await screen('guides-tablet');
+  await navigate('guias',1440,1250);
+  await screen('guides-desktop');
+  for (const width of [390,1440]){
+    await navigate('guias/juros-compostos-calculadora',width,900);
+    assert.ok(await evaluate('document.querySelectorAll("article kbd").length>=7 && !!document.querySelector("article code")'));
+    await evaluate('document.querySelector("article kbd").scrollIntoView({block:"center"})');
+    await screen('article-'+width);
+  }
   await navigate('calculadoras',390,844);
   await screen('models-mobile');
   await navigate('guias/tabela-price-sac',390,844);

@@ -8,7 +8,7 @@ import re
 import posixpath
 import shutil
 
-from icons import icon
+from icons import icon, instrument
 from models import MODELS, localized
 
 
@@ -253,7 +253,7 @@ def model_cards(route: str, language: str, excluded: str | None = None) -> str:
         if model.key == excluded:
             continue
         cards.append(f"""<a class="model-card" style="--model-accent:{model.accent}" href="{href(route, model_route(language, model.key))}">
-{cover(route, model.icon, "", 58, 58)}
+{instrument(model.key)}
 <{heading_tag} class="model-name">{escape(model.name)}</{heading_tag}><div class="model-tag">{escape(localized(model.label, language))}</div>
 <p>{escape(localized(model.description, language))}</p><span class="card-link">{STRINGS[language]["test"]}{icon("forward")}</span>
 </a>""")
@@ -338,6 +338,13 @@ def calculator_list(language: str) -> Page:
     return Page(route,calculator_index(other(language)),language,heading+" | RPN Kit",description,heading,body)
 
 
+def key_sequence(sequence: str) -> str:
+    keys = sequence.split()
+    if not all(re.fullmatch(r"(?:[0-9]+(?:[.,][0-9]+)?|n|N|I/Y|i|PV|FV|PMT|CHS|ENTER|EEX|f|g|√x|[+×÷%=−])", key) for key in keys):
+        return f"<code>{escape(sequence)}</code>"
+    return " ".join(f'<kbd class="key-{key}">{key}</kbd>' if key in ("f", "g") else f"<kbd>{key}</kbd>" for key in keys)
+
+
 def calculator_page(language: str, model, content: list[dict]) -> Page:
     route=model_route(language,model.key)
     heading=loc(language,model.name+" online",model.name+" online")
@@ -345,12 +352,12 @@ def calculator_page(language: str, model, content: list[dict]) -> Page:
     brief=STRINGS[language]
     bullets="".join(f"<li>{escape(item)}</li>" for item in localized(model.capabilities, language))
     body=f"""<div class="wrap">{breadcrumb(route,language,model.name,(calculator_index(language),brief["calculators"]))}
-<div class="model-layout"><div class="inner-hero model-intro"><div class="model-identifier">{cover(route,model.icon,"",62,62)}<span class="pill">{escape(localized(model.label,language))}</span></div>
+<div class="model-layout"><div class="inner-hero model-intro"><div class="model-identifier">{instrument(model.key)}<span class="pill">{escape(localized(model.label,language))}</span></div>
 <h1>{heading}</h1><p>{escape(localized(model.description,language))}</p></div>
 <div class="model-info">
 
 <div class="example"><h2>{icon("calculator")}{brief["example"]}</h2><p>{escape(localized(model.demonstration,language))}</p>
-<code>{escape(model.sequence)}</code><div>{brief["result"]}: <strong>{escape(model.result)}</strong></div></div>
+<div class="sequence">{key_sequence(model.sequence)}</div><div>{brief["result"]}: <strong>{escape(model.result)}</strong></div></div>
 <h2>{brief["model_functions"]}</h2><ul class="feature-list">{bullets}</ul>
 <h2>{loc(language,"Use com confiança","Use responsibly")}</h2>
 <p>{brief["education"]}</p>
@@ -385,7 +392,7 @@ def download_page(language: str) -> Page:
     body=f"""<div class="wrap list-page">{breadcrumb(route,language,heading)}<div class="inner-hero download-head">{cover(route,"platinum-icon.webp","RPN Kit",88,88,True)}<div><h1>{heading}</h1><p>{description}</p></div></div>
 <div class="store-list"><section class="store-card">{icon("phone")}<h2>Android</h2><p>{loc(language,"Abra a página de detalhes da Google Play para consultar a disponibilidade do RPN Kit.","Open the Google Play details page to check RPN Kit availability.")}</p>
 <a class="button primary" href="{PLAY_URL}" rel="noopener noreferrer">Google Play{icon("external")}</a></section>
-<section class="store-card">{icon("phone")}<h2>iPhone / iPad</h2>{app_link}</section></div><p class="notice">{text["store_notice"]} {text["independent"]}</p>
+<section class="store-card">{icon("devices")}<h2>iPhone / iPad</h2>{app_link}</section></div><p class="notice">{text["store_notice"]} {text["independent"]}</p>
 <div class="action-row">{button(route,calculator_index(language),text["test"],"secondary")}</div></div>"""
     return Page(route,download_route(other(language)),language,heading+" | RPN Kit",description,heading,body)
 
@@ -396,6 +403,8 @@ def reading_layout(document: dict) -> str:
     label = loc(document["lang"], "Nesta página", "On this page")
     headings = iter(range(1, len(sections) + 1))
     body = re.sub(r"<h2>", lambda match: f'<h2 id="section-{next(headings)}">', document["html"])
+    if document["kind"] == "article":
+        body = re.sub(r"<code>([^<]+)</code>", lambda match: key_sequence(match[1]), body)
     body = body.replace("<table>", f'<div class="table-scroll" tabindex="0" role="region" aria-label="{loc(document["lang"], "Tabela", "Table")}"><table>').replace("</table>", "</table></div>")
     return f"""
 <div class="reading-layout">
