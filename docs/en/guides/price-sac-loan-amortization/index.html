@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Price vs SAC amortization: monthly loan payments | RPN Kit","description":"Compare equal-payment and constant-principal amortization schedules with a worked loan example, formulas, and assumptions.","url":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/price-sac-loan-amortization/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/price-sac-loan-amortization/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/"},{"@type":"ListItem","position":3,"name":"Loan payments: Price vs constant-principal amortization","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/price-sac-loan-amortization/"}]}},"headline":"Loan payments: Price vs constant-principal amortization","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -46,6 +46,11 @@
 <p>The calculations use unrounded intermediate amounts. When a schedule rounds each installment to cents, the final payment and total may differ by a few cents to settle the remaining balance.</p>
 <h2 id="section-2">Calculate the Price payment using TVM keys</h2>
 <p>With a fresh HP 12C-style RPN session, cleared financial registers, and END mode, enter <kbd class="key-g">g</kbd> <kbd>8</kbd> <kbd>7200</kbd> <kbd>PV</kbd> <kbd>12</kbd> <kbd>n</kbd> <kbd>1.5</kbd> <kbd>i</kbd> <kbd>0</kbd> <kbd>FV</kbd> <kbd>PMT</kbd>. A negative displayed payment, approximately −660.10, represents a monthly cash outflow against the money received at the start of the loan.</p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Monthly payment</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">-660.10</output>
+</div></div></div></figure></div>
 <h2 id="section-3">Which schedule is better?</h2>
 <p>Under these assumptions SAC repays principal faster, lowering interest compared with Price. Its initial installment is higher. Price has a steadier installment and may fit a fixed monthly budgeting constraint. A real contract can have a different effective cost due to fees, insurance, taxes or variable rates; compare the complete cash flows, not just this hypothetical interest rate.</p>
 <p>In the mobile RPN Kit app, the supported financial calculator settings include the Price and SAC schedule screen, with comparisons and available PDF or CSV export. Browser previews may not offer the full schedule screen. These calculations are educational and should not replace a lender's official payment schedule.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Practice with the calculators</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculators/hp-12c/">

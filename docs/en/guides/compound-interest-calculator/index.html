@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Compound interest calculator: FV, PV, rate and periods | RPN Kit","description":"Use TVM keys to calculate compound interest, check a future-value example, and avoid mistakes with period conventions.","url":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/compound-interest-calculator/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/compound-interest-calculator/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/"},{"@type":"ListItem","position":3,"name":"Compound interest and the time value of money","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/compound-interest-calculator/"}]}},"headline":"Compound interest and the time value of money","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -46,6 +46,11 @@
 <p>Assume a single deposit of 1,500 currency units, monthly compounding at a constant 0.8%, no recurring contributions, and no fees or taxes. The formula is <code>FV = PV × (1 + rate)^n</code>, using the positive principal magnitude and the decimal rate 0.008. The independently calculated ending balance is approximately 1,731.33.</p>
 <p>On a fresh HP 12C-style RPN session with financial registers cleared, the sequence is:</p>
 <p><kbd>18</kbd> <kbd>n</kbd> <kbd>0.8</kbd> <kbd>i</kbd> <kbd>1500</kbd> <kbd>CHS</kbd> <kbd>PV</kbd> <kbd>0</kbd> <kbd>PMT</kbd> <kbd>FV</kbd></p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Ending balance</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">1731.33</output>
+</div></div></div></figure></div>
 <p>The negative present value represents the amount paid out initially. The positive future value represents money received later. A financial calculator expects cash-flow signs to be consistent. Values for money paid out and received should have opposite signs.</p>
 <h2 id="section-3">Rate and period conventions</h2>
 <p>When the interest rate is monthly, the number of periods must be in months. A nominal annual rate and an effective annual rate are different. A rate of 0.8% every month compounds to an effective annual rate of approximately 10.03%, rather than simply 9.6%. The BA II Plus-style model can use payment and compounding frequencies; set these consistently with your cash-flow schedule.</p>

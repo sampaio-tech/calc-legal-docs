@@ -257,8 +257,9 @@ try {
     ).map(element=>element.className+' '+element.textContent.slice(0,15));
   }
   const routes=[...(await readFile('docs/sitemap.xml','utf8')).matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname.replace(/^\/calc-legal-docs\//,'').replace(/^\//,''));
-  assert.equal(routes.length,58);
+  assert.equal(routes.length,60);
   for(const width of [390,834,1440]){
+    let displays=0;
     for(const route of routes){
       await navigate(route,width,950);
       assert.ok(await evaluate(`document.querySelector("header nav a") && document.querySelector("footer a") && [...document.querySelectorAll("link[rel=stylesheet],link[rel=icon],script[src],img")].every(node=>new URL(node.src||node.href).searchParams.has("v"))`),route);
@@ -290,29 +291,70 @@ try {
         if(route.includes('hp-'))assert.deepEqual(geometry.colors,['rgb(239, 149, 84)','rgb(98, 178, 237)'],route);
         if(route.includes('scientific-991'))assert.equal(geometry.profiles,58,route);
       }
+      const panels=await evaluate(`[...document.querySelectorAll('.example-display')].map(panel=>{
+        const result=panel.querySelector('output');
+        const caption=panel.querySelector('figcaption');
+        const visible=result.clientWidth>0 && result.scrollWidth<=result.clientWidth+1 &&
+          result.offsetHeight<=parseFloat(getComputedStyle(result).lineHeight)+1;
+        return {visible,caption:caption.textContent,model:panel.dataset.display,value:result.textContent};
+      })`);
+      if(/^(en\/guides|guias|calculadoras|en\/calculators)\/.+/.test(route))assert.ok(panels.length,route);
+      for(const panel of panels){
+        assert.ok(panel.visible && panel.caption && panel.model && panel.value,route);
+        displays++;
+      }
       if(width===390) assert.deepEqual(await evaluate('('+textContrastFailures.toString()+')()'),[],route+' text contrast');
       assert.deepEqual(await evaluate(`[...document.querySelectorAll('button,a,summary,h1,.calculator-key-label,.calculator-key-upper,.calculator-key-lower')].filter(element=>element.clientWidth>0 && element.scrollWidth>element.clientWidth+2).map(element=>element.className+' '+element.textContent.slice(0,25))`),[],route+' at '+width);
+    }
+    assert.equal(displays,84);
+  }
+  for(const width of [320,390,1440]){
+    for(const slug of ['parcela-fixa-pmt-hp-12c','fracao-decimal-scientific-991','como-usar-calculadora-rpn','poupanca-meta-aporte-ba-ii-plus','hipotenusa-hp-15c','modo-alg-rpn-hp-12c-platinum','hp-12c-gold-ou-platinum']){
+      await navigate('guias/'+slug,width,width===1440?1000:844);
+      await evaluate('document.querySelector(".worked,.display-group").scrollIntoView({block:"center"})');
+      assert.ok(await evaluate('[...document.querySelectorAll(".display-result,.display-expression,figcaption")].every(node=>node.scrollWidth<=node.clientWidth+1)'));
+      if(slug.includes('gold-ou-platinum')){
+        await evaluate('document.querySelector(".table-scroll").scrollIntoView({block:"center"})');
+        assert.ok(await evaluate('document.querySelector(".table-scroll").scrollWidth<=document.querySelector(".table-scroll").clientWidth+1'));
+        await screen('table-'+width);
+        await evaluate('document.querySelector(".worked").scrollIntoView({block:"center"})');
+      }
+      await screen(slug+'-'+width);
+      if(slug.includes('platinum')){
+        await evaluate('document.querySelector(".portraits,.key-detail").scrollIntoView({block:"center"})');
+        await screen(slug+'-intro-'+width);
+      }
     }
   }
   let sequences=0;
   for(const index of ['guias','en/guides']){
     await navigate(index,1440,1000);
     const paths=await evaluate('[...document.querySelectorAll(".topic .article-card")].map(link=>link.pathname.split("/calc-legal-docs/")[1])');
-    assert.equal(new Set(paths).size,18);
+    assert.equal(new Set(paths).size,19);
     for(const path of paths){
       await navigate(path,390,844);
       const article=await evaluate(`JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)`);
       assert.equal(article['@type'],'Article');
       assert.equal(article.mainEntityOfPage.breadcrumb.itemListElement.length,3);
       const examples=await evaluate(`[...document.querySelectorAll('.worked')].map(block=>({
+        model:block.querySelector('.example-display').dataset.display,
         keys:[...block.querySelectorAll('kbd')].map(node=>node.textContent),
-        result:block.querySelector('strong').textContent
+        result:block.querySelector('.display-result').textContent,
+        expression:block.querySelector('.display-expression')?.textContent||'',
+        indicator:block.querySelector('.calculator-indicators')?.textContent||''
       }))`);
       if(!examples.length) continue;
       if(path.includes('parcela-fixa')) await screen('payment-guide');
-      await evaluate('document.querySelector(".practice").click()');
-      await waitUntil(()=>evaluate('!!document.querySelector(".calculator-reset")'));
-      for(const {keys,result} of examples){
+      const links=await evaluate('[...document.querySelectorAll(".practice")].map(link=>[link.dataset.model,link.href])');
+      let current;
+      for(const {keys,result,expression,indicator,model} of examples){
+        if(current!==model){
+          const destination=new Map(links).get(model);
+          assert.ok(destination,path);
+          await command('Page.navigate',{url:destination});
+          await waitUntil(()=>evaluate('document.querySelector(".calculator-preview")?.dataset.calculatorModel==='+JSON.stringify(model)));
+          current=model;
+        }
         const labels=keys.flatMap(key=>/^\d+$/.test(key)?[...key]:[key]);
         const value=await evaluate(`(() => {
           document.querySelector('.calculator-reset').click();
@@ -321,14 +363,18 @@ try {
             if(!button)throw new Error('Missing key '+label);
             button.click();
           }
-          return document.querySelector('.calculator-value').textContent.replaceAll(',','');
+          return [document.querySelector('.calculator-value').textContent.replaceAll(',',''),
+            document.querySelector('.calculator-expression-input')?.value||'',
+            document.querySelector('.calculator-preview .calculator-indicators').textContent.trim()];
         })()`);
-        assert.equal(value,result,path);
+        assert.equal(value[0],result,path);
+        assert.equal(value[1],expression,path);
+        if(indicator)assert.equal(value[2],indicator,path);
         sequences++;
       }
     }
   }
-  assert.equal(sequences,40);
+  assert.equal(sequences,54);
   console.log('Verified',sequences,'localized examples through the linked calculators');
   await command('Emulation.setScriptExecutionDisabled',{value:true});
   const pairs=[['guias/como-usar-calculadora-rpn','en/guides/rpn-calculator-basics'],['privacy-policy','en/privacy-policy'],['terms-of-use','en/terms-of-use']];
@@ -348,7 +394,7 @@ try {
       assert.ok(tree.nodes.some(node=>node.role.value==='link' && !node.ignored));
     }
   }
-  console.log('Passed 58 routes at 390, 834 and 1440, touch navigation and six script-disabled documents.');
+  console.log('Passed 60 routes at 390, 834 and 1440, touch navigation and six script-disabled documents.');
 } finally {
   server.close();
   if (socket) socket.close();

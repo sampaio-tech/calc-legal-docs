@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"How to use an RPN calculator: ENTER, stack and examples | RPN Kit","description":"Learn reverse Polish notation with original step-by-step examples for HP 12C-style calculators and HP 15C-style scientific calculators.","url":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/rpn-calculator-basics/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/rpn-calculator-basics/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/"},{"@type":"ListItem","position":3,"name":"How to use an RPN calculator","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/rpn-calculator-basics/"}]}},"headline":"How to use an RPN calculator","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -43,12 +43,31 @@
 <h2 id="section-1">Practice: (17 − 5) × 4</h2>
 <p>Start from a fresh RPN calculation and enter the following keys:</p>
 <ol><li><kbd>17</kbd> <kbd>ENTER</kbd> <kbd>5</kbd> <kbd>−</kbd> leaves 12 on the display.</li><li><kbd>4</kbd> <kbd>×</kbd> multiplies the previous result by 4 and displays 48.</li></ol>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>After subtraction</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">12.00</output>
+</div></div></div></figure><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Final result</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">48.00</output>
+</div></div></div></figure></div>
 <p>The first number and the second number are operands; ENTER separates them. Many RPN calculations do not need parentheses because the order of execution is explicit.</p>
 <h2 id="section-2">Understand the four-level stack</h2>
 <p>Classic RPN models maintain the X, Y, Z and T registers. X is the value currently shown and Y is the preceding value. A binary operation usually consumes Y and X in that order. This matters for subtraction, division and powers: to compute 24 ÷ 6, enter <kbd>24</kbd> <kbd>ENTER</kbd> <kbd>6</kbd> <kbd>÷</kbd>, not the reverse.</p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Quotient</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">4.00</output>
+</div></div></div></figure></div>
 <p>ENTER duplicates the value in X into the stack so the next typed number can be entered separately. Rolling or exchanging registers can help when intermediate values are needed. The exact availability and labeling of stack operations vary by model.</p>
 <h2 id="section-3">A useful percentage calculation</h2>
 <p>Suppose a hypothetical item costs 240 and you want to subtract a 12.5% discount. On the HP 12C-style RPN model, enter <kbd>240</kbd> <kbd>ENTER</kbd> <kbd>12.5</kbd> <kbd>%</kbd> <kbd>−</kbd>. The percentage operation gives 30; subtraction leaves 210.</p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Final price</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">210.00</output>
+</div></div></div></figure></div>
 <h2 id="section-4">Before switching to financial calculations</h2>
 <ul><li>Make sure the calculator is in RPN mode where applicable.</li><li>Use a fresh session or clear the relevant financial registers before an unrelated calculation. Clearing only the displayed value may leave other registers intact.</li><li>Check the decimal separator and displayed precision.</li><li>Use the model-specific guide for shifted operations and financial keys.</li></ul>
 <p>Try the RPN-style calculator previews on this website, and use the RPN Kit app for the fuller model-specific experience. Browser previews may not include every mobile operation. These examples are educational, not official manufacturer instructions.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Practice with the calculators</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculators/hp-12c/">

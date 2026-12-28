@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Tabela Price e SAC: calcule parcelas de financiamento | RPN Kit","description":"Compare sistemas Price e SAC com um exemplo original de financiamento, fórmulas, juros, amortização e saldo devedor.","url":"https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://sampaio-tech.github.io/calc-legal-docs/guias/"},{"@type":"ListItem","position":3,"name":"Tabela Price e SAC: como calcular parcelas de financiamento","item":"https://sampaio-tech.github.io/calc-legal-docs/guias/tabela-price-sac/"}]}},"headline":"Tabela Price e SAC: como calcular parcelas de financiamento","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -46,6 +46,11 @@
 <p>Os cálculos utilizam valores intermediários não arredondados. Em tabelas com arredondamento de cada parcela para centavos, a última parcela e o total podem variar alguns centavos para liquidar o saldo.</p>
 <h2 id="section-2">Calcule a parcela Price com as teclas TVM</h2>
 <p>Em uma sessão nova do estilo HP 12C em RPN, com os registros financeiros limpos e modo END, use <kbd class="key-g">g</kbd> <kbd>8</kbd> <kbd>7200</kbd> <kbd>PV</kbd> <kbd>12</kbd> <kbd>n</kbd> <kbd>1,5</kbd> <kbd>i</kbd> <kbd>0</kbd> <kbd>FV</kbd> <kbd>PMT</kbd>. A parcela negativa de aproximadamente −660,10 representa uma saída mensal em oposição ao dinheiro recebido no início do financiamento.</p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>Prestação Price (R$)</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">-660.10</output>
+</div></div></div></figure></div>
 <h2 id="section-3">Qual sistema vale mais a pena?</h2>
 <p>Nestas hipóteses, o SAC amortiza o principal mais rápido e reduz os juros em comparação com a Price, mas a primeira parcela é maior. A Price oferece parcelas mais uniformes e pode se ajustar melhor a uma restrição mensal de orçamento. Um contrato real pode ter Custo Efetivo Total diferente por causa de tarifas, seguros, tributos ou juros variáveis. Compare todos os fluxos de caixa, e não apenas a taxa hipotética deste exemplo.</p>
 <p>No aplicativo RPN Kit, as configurações das calculadoras financeiras compatíveis incluem a tela de comparação entre Price e SAC e opções de exportação em PDF ou CSV. As prévias do navegador podem não incluir a tabela completa. Esses cálculos são educacionais e não substituem o cronograma oficial da instituição financeira.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">

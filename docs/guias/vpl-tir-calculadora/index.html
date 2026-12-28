@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"VPL e TIR: calcule o retorno de investimentos | RPN Kit","description":"Aprenda Valor Presente Líquido e Taxa Interna de Retorno com fluxo de caixa original, exemplos de teclas e interpretação.","url":"https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://sampaio-tech.github.io/calc-legal-docs/guias/"},{"@type":"ListItem","position":3,"name":"VPL e TIR: como analisar uma sequência de fluxos de caixa","item":"https://sampaio-tech.github.io/calc-legal-docs/guias/vpl-tir-calculadora/"}]}},"headline":"VPL e TIR: como analisar uma sequência de fluxos de caixa","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -47,7 +47,17 @@
 <h2 id="section-2">Calcule no estilo HP 12C em RPN</h2>
 <p>Em uma nova sessão, com os registros de fluxo de caixa limpos, insira R$ 5.000 negativos como CF0, R$ 2.200 como primeiro recebimento e frequência de três repetições. No estilo clássico, as funções azuis CF0, CFj e Nj ficam associadas às teclas principais correspondentes. A sequência é:</p>
 <p><kbd>5000</kbd> <kbd>CHS</kbd> <kbd class="key-g">g</kbd> <kbd>PV</kbd> <kbd>2200</kbd> <kbd class="key-g">g</kbd> <kbd>PMT</kbd> <kbd>3</kbd> <kbd class="key-g">g</kbd> <kbd>FV</kbd> <kbd>10</kbd> <kbd>i</kbd> <kbd class="key-f">f</kbd> <kbd>PV</kbd></p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>VPL (R$)</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">471.07</output>
+</div></div></div></figure></div>
 <p>A função dourada NPV (VPL) apresenta o total descontado. Com os mesmos fluxos, <kbd class="key-f">f</kbd> <kbd>FV</kbd> acessa a IRR (TIR). No estilo BA II Plus, insira os fluxos na planilha de fluxo de caixa, confirme valores e frequência e utilize a planilha de NPV ou IRR com CPT, conforme a função escolhida.</p>
+<div class="display-group"><figure class="example-display" data-display="hp12c">
+<figcaption><b>HP 12C</b><span>TIR anual (%)</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<output class="display-result">15.28</output>
+</div></div></div></figure></div>
 <h2 id="section-3">Como interpretar os resultados?</h2>
 <ul><li>VPL positivo para uma taxa de desconto indica que, sob aquelas hipóteses, as entradas descontadas superam as saídas descontadas. Não garante lucro.</li><li>A TIR considera que os intervalos entre entradas correspondem ao período da taxa apresentada. Fluxos com padrões de sinais não convencionais podem ter múltiplas TIRs ou nenhuma solução real utilizável.</li><li>Não compare projetos somente pela TIR quando seus valores, prazos, riscos ou necessidades de capital forem diferentes.</li></ul>
 <p>Utilize previsões e taxas adequadas à decisão e confira resultados importantes por um método independente. O exemplo é educacional, não uma recomendação. A demonstração no navegador pode oferecer menos funções que o aplicativo móvel.</p></div></div></article></div><section class="section alt"><div class="wrap"><h2>Pratique com as calculadoras</h2><div class="model-grid"><a class="model-card" style="--model-accent:#d9bd6a" href="../../calculadoras/hp-12c/">

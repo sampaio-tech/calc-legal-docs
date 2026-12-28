@@ -358,6 +358,39 @@ def calculator_list(language: str) -> Page:
     return Page(route,calculator_index(other(language)),language,heading+" | RPN Kit",description,heading,body)
 
 
+GUIDE_DISPLAYS = {
+    "subtotal": ("hp12c", "12.00", ("Após a subtração", "After subtraction")),
+    "product": ("hp12c", "48.00", ("Resultado final", "Final result")),
+    "quotient": ("hp12c", "4.00", ("Divisão", "Quotient")),
+    "discount": ("hp12c", "210.00", ("Preço final (R$)", "Final price")),
+    "compound": ("hp12c", "1731.33", ("Saldo final (R$)", "Ending balance")),
+    "payment": ("hp12c", "-660.10", ("Prestação Price (R$)", "Monthly payment")),
+    "npv": ("hp12c", "471.07", ("VPL (R$)", "Net present value")),
+    "irr": ("hp12c", "15.28", ("TIR anual (%)", "Annual IRR (%)")),
+    "sine": ("scientific-991", "9.5", ("Soma", "Sum"), "DEG", "sin(30)+sqrt(81)"),
+    "fraction": ("scientific-991", "0.625", ("Soma em decimal", "Decimal sum"), "DEG", "3/8 + 1/4"),
+}
+
+
+def example_display(language: str, model_key: str, result: str, caption: tuple[str, str],
+                    indicator: str = "", expression: str = "") -> str:
+    model = next(item for item in MODELS if item.key == model_key)
+    mode = f'<span class="calculator-indicators">{escape(indicator)}</span>' if indicator else ""
+    formula = f'<span class="display-expression">{escape(expression)}</span>' if expression else ""
+    return f"""<figure class="example-display" data-display="{model.key}">
+<figcaption><b>{escape(model.name)}</b><span>{escape(localized(caption,language))}</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+{mode}{formula}<output class="display-result">{escape(result)}</output>
+</div></div></div></figure>"""
+
+
+def model_example(model, language: str) -> str:
+    expression = model.sequence if model.key == "scientific-991" else ""
+    indicator = {"scientific-991": "DEG", "hp12c-platinum": "ALG"}.get(model.key, "")
+    return example_display(language, model.key, model.result,
+                           (STRINGS["pt-BR"]["result"], STRINGS["en"]["result"]), indicator, expression)
+
+
 def key_sequence(sequence: str) -> str:
     keys = sequence.split()
     if not all(re.fullmatch(r"(?:[0-9]+(?:[.,][0-9]+)?|n|N|I/Y|i|PV|FV|PMT|CHS|ENTER|EEX|f|g|√x|Δ%|CPT|[+]/−|Σ[+]|a/b|S⇔D|sin|DRG|π|[)]|[+×÷%=−])", key) for key in keys):
@@ -377,7 +410,7 @@ def calculator_page(language: str, model, content: list[dict]) -> Page:
 <div class="model-info">
 
 <div class="example"><h2>{icon("calculator")}{brief["example"]}</h2><p>{escape(localized(model.demonstration,language))}</p>
-<div class="sequence">{key_sequence(model.sequence)}</div><div>{brief["result"]}: <strong>{escape(model.result)}</strong></div></div>
+<div class="sequence">{key_sequence(model.sequence)}</div>{model_example(model,language)}</div>
 <h2>{brief["model_functions"]}</h2><ul class="feature-list">{bullets}</ul>
 <h2>{loc(language,"Use com confiança","Use responsibly")}</h2>
 <p>{brief["education"]}</p>
@@ -394,7 +427,7 @@ def calculator_page(language: str, model, content: list[dict]) -> Page:
 
 
 def model_guides(route: str, language: str, model: str, content: list[dict]) -> str:
-    relevant = [item for item in content if item.get("model") == model]
+    relevant = [item for item in content if model in item.get("models", [item.get("model")])]
     return article_cards(route, language, relevant) + f'<a class="text-link" href="{href(route,guide_index(language))}">{STRINGS[language]["all_guides"]}{icon("forward")}</a>'
 
 
@@ -439,6 +472,41 @@ def download_page(language: str) -> Page:
     return Page(route,download_route(other(language)),language,heading+" | RPN Kit",description,heading,body)
 
 
+def platinum_controls(language: str, route: str) -> str:
+    description = loc(language, "Teclas da Platinum com RPN sobre CHS e ALG sobre EEX",
+                      "Platinum keys with RPN above CHS and ALG above EEX")
+    picture = cover(route, "platinum.webp", description, 480, 1044, True)
+    switches = []
+    for legend, key, label in (("ALG", "EEX", ("Ativar ALG", "Select ALG")), ("RPN", "CHS", ("Voltar a RPN", "Return to RPN"))):
+        switches.append(f'<div><b>{localized(label,language)}</b><span class="mode-keys"><kbd class="key-f">f</kbd><span><small>{legend}</small><kbd>{key}</kbd></span></span></div>')
+    return f'<div class="key-detail">{picture}</div><div class="mode-switches">{"".join(switches)}</div>'
+
+
+def model_comparison(language: str, route: str, rows: list) -> str:
+    portraits = []
+    for model in MODELS:
+        if model.key not in ("hp12c","hp12c-platinum"):
+            continue
+        source = cover(route, model.image, "", 480, 1044, True)
+        target = href(route, model_route(language, model.key))
+        label = "HP 12C Gold" if model.key == "hp12c" else model.name
+        portraits.append(f'<a class="practice" data-model="{model.key}" href="{target}">{source}<span>{label}{icon("forward")}</span></a>')
+    headings = [loc(language,"Recurso","Feature"), "Gold", "Platinum"]
+    header = "".join(f'<th scope="col">{heading}</th>' for heading in headings)
+    values = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{escape(gold)}</td><td>{escape(platinum)}</td></tr>' for label,gold,platinum in rows)
+    return f'<div class="portraits">{"".join(portraits)}</div><table><thead><tr>{header}</tr></thead><tbody>{values}</tbody></table>'
+
+
+def manual_links(language: str, comparison: bool) -> str:
+    manual = loc(language, "bpia5314.pdf#page=17", "bpia5184.pdf#page=20")
+    base = "https://h10032.www1.hp.com/ctg/Manual/"
+    links = [f'<a href="{base}{manual}">HP 12C Platinum</a>']
+    if comparison:
+        links.insert(0, f'<a href="{base}c00363319.pdf">HP 12C ({loc(language,"em inglês","English")})</a>')
+    label = loc(language, "Manuais da HP", "HP manuals")
+    return f'<p>{label} · {" · ".join(links)}</p>'
+
+
 def worked_guides(articles: list[dict]) -> list[dict]:
     guides = json.loads((ROOT / "content/guides.json").read_text(encoding="utf-8"))
     documents = []
@@ -457,11 +525,26 @@ def worked_guides(articles: list[dict]) -> list[dict]:
             body = []
             for index, section in enumerate(copy["sections"]):
                 body.append(f'<h2>{escape(section["heading"])}</h2><p>{escape(section["text"])}</p>')
+                layout = guide.get("layout")
                 if index == 0:
-                    body.append(f'<p>{start} <a class="practice" href="{target}">{escape(model.name)}</a>. {instruction}</p>')
-                    for example in guide["examples"]:
-                        result = loc(language, "Visor", "Display")
-                        body.append(f'<div class="worked"><div class="sequence">{key_sequence(example["keys"])}</div>{result} <strong>{escape(example["result"])}</strong></div>')
+                    if layout == "modes":
+                        body.append(platinum_controls(language, route))
+                    if layout == "comparison":
+                        body.append(model_comparison(language, route, copy["rows"]))
+                        body.append(f'<p>{instruction}</p>')
+                    else:
+                        body.append(f'<p>{start} <a class="practice" data-model="{model.key}" href="{target}">{escape(model.name)}</a>. {instruction}</p>')
+                examples = [item for item in guide["examples"] if item.get("section", 0) == index]
+                if layout and len(examples) > 1:
+                    body.append('<div class="paired">')
+                for example in examples:
+                    display = example_display(language, example.get("model", model.key), example["result"],
+                                              tuple(example["caption"]), example.get("indicator", ""), example.get("expression", ""))
+                    body.append(f'<div class="worked"><div class="sequence">{key_sequence(example["keys"])}</div>{display}</div>')
+                if layout and len(examples) > 1:
+                    body.append("</div>")
+            if guide.get("layout"):
+                body.append(manual_links(language, guide["layout"] == "comparison"))
             body.append(f'<h2>{loc(language,"Guias relacionados","Related guides")}</h2><ul>')
             for slug in guide["related"]:
                 related = lookup[slug]
@@ -471,7 +554,7 @@ def worked_guides(articles: list[dict]) -> list[dict]:
             if model.key not in ("hp15c", "scientific-991"):
                 body.append(f'<p class="notice">{STRINGS[language]["education"]}</p>')
             documents.append({**copy, "html": "".join(body), "lang": language, "kind": "article",
-                              "alternateSlug": guide[other(language)]["slug"], "model": model.key, "symbol": guide["symbol"]})
+                              "alternateSlug": guide[other(language)]["slug"], "model": model.key, "models": guide.get("models", [model.key]), "symbol": guide["symbol"]})
     return documents
 
 
@@ -482,6 +565,8 @@ def reading_layout(document: dict) -> str:
     headings = iter(range(1, len(sections) + 1))
     body = re.sub(r"<h2>", lambda match: f'<h2 id="section-{next(headings)}">', document["html"])
     if document["kind"] == "article":
+        body = re.sub(r"\{\{display:(\w+)\}\}", lambda match: example_display(
+            document["lang"], *GUIDE_DISPLAYS[match[1]]), body)
         body = re.sub(r"<code>([^<]+)</code>", lambda match: key_sequence(match[1]), body)
     body = body.replace("<table>", f'<div class="table-scroll" tabindex="0" role="region" aria-label="{loc(document["lang"], "Tabela", "Table")}"><table>').replace("</table>", "</table></div>")
     return f"""

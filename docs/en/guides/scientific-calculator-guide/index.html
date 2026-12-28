@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="../../../assets/site.css?v=60a523662e149780689a">
+<link rel="stylesheet" href="../../../assets/site.css?v=5f084212b9b1853131c4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"Scientific calculator guide: fractions, angles, roots and equations | RPN Kit","description":"Practice scientific calculations with degrees and radians, powers, fractions, equations, and choosing a calculator profile.","url":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/scientific-calculator-guide/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RPN Kit","url":"https://sampaio-tech.github.io/calc-legal-docs/","@id":"https://sampaio-tech.github.io/calc-legal-docs/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/scientific-calculator-guide/","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sampaio-tech.github.io/calc-legal-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/"},{"@type":"ListItem","position":3,"name":"How to use a scientific calculator","item":"https://sampaio-tech.github.io/calc-legal-docs/en/guides/scientific-calculator-guide/"}]}},"headline":"How to use a scientific calculator","author":{"@type":"Organization","name":"RPN Kit"},"publisher":{"@type":"Organization","name":"RPN Kit","logo":{"@type":"ImageObject","url":"https://sampaio-tech.github.io/calc-legal-docs/assets/images/platinum-icon.webp?v=9d901ce31cafb6aac6e4"}}}</script>
 </head>
 <body>
@@ -43,8 +43,18 @@
 <h2 id="section-1">Degrees and radians</h2>
 <p>Before working with trigonometric functions, check the angle unit on the display. For example, sin(30°) = 0.5, while sin(30 radians) is approximately −0.988. A correct expression entered in the wrong angle mode produces a different answer.</p>
 <p>On the Scientific 991-style expression calculator in degree mode, evaluating <code>sin(30)+sqrt(81)</code> gives 9.5. On the RPN scientific style, calculate the separate values with its sine and square-root functions, then add them using the stack.</p>
+<div class="display-group"><figure class="example-display" data-display="scientific-991">
+<figcaption><b>Scientific 991</b><span>Sum</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<span class="calculator-indicators">DEG</span><span class="display-expression">sin(30)+sqrt(81)</span><output class="display-result">9.5</output>
+</div></div></div></figure></div>
 <h2 id="section-2">Fractions, powers, and parentheses</h2>
 <p>For <code>3/8 + 1/4</code>, the exact result is <code>5/8</code> and the decimal result is 0.625. When supported by the selected profile, switch between fraction and decimal display to inspect the same quantity. Parentheses distinguish expressions such as <code>(2+3)^2</code>, which equals 25, from <code>2+3^2</code>, which equals 11.</p>
+<div class="display-group"><figure class="example-display" data-display="scientific-991">
+<figcaption><b>Scientific 991</b><span>Decimal sum</span></figcaption>
+<div class="display-frame"><div class="calculator-surround"><div class="calculator-screen" dir="ltr">
+<span class="calculator-indicators">DEG</span><span class="display-expression">3/8 + 1/4</span><output class="display-result">0.625</output>
+</div></div></div></figure></div>
 <h2 id="section-3">Equations and vectors</h2>
 <p>To practice simultaneous equations, consider 3x + 2y = 16 and x − y = 2. Rearranging the second equation gives x = y + 2, so the solution is x = 4 and y = 2. A compatible equation tool can solve the system; use substitution to verify the output. For vectors, the dot product of (2, 1, −1) and (3, −2, 4) is 0. The vectors are perpendicular because both are nonzero.</p>
 <h2 id="section-4">Choose a function according to the problem</h2>

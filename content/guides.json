@@ -9,11 +9,19 @@
     "examples": [
       {
         "keys": "500 ENTER 20 % − 10 % −",
-        "result": "360.00"
+        "result": "360.00",
+        "caption": [
+          "Preço final (R$)",
+          "Final price ($)"
+        ]
       },
       {
         "keys": "500 ENTER 360 Δ%",
-        "result": "-28.00"
+        "result": "-28.00",
+        "caption": [
+          "Desconto (%)",
+          "Change (%)"
+        ]
       }
     ],
     "pt-BR": {
@@ -67,11 +75,19 @@
     "examples": [
       {
         "keys": "80 ENTER 92 Δ%",
-        "result": "15.00"
+        "result": "15.00",
+        "caption": [
+          "Aumento (%)",
+          "Increase (%)"
+        ]
       },
       {
         "keys": "92 ENTER 80 Δ%",
-        "result": "-13.04"
+        "result": "-13.04",
+        "caption": [
+          "Redução (%)",
+          "Decrease (%)"
+        ]
       }
     ],
     "pt-BR": {
@@ -125,11 +141,19 @@
     "examples": [
       {
         "keys": "g 8 12 n 1 i 12000 PV 0 FV PMT",
-        "result": "-1066.19"
+        "result": "-1066.19",
+        "caption": [
+          "Prestação mensal (R$)",
+          "Monthly payment ($)"
+        ]
       },
       {
         "keys": "12 n 1 i 12000 PV 0 FV PMT 12 × CHS 12000 −",
-        "result": "794.23"
+        "result": "794.23",
+        "caption": [
+          "Juros totais (R$)",
+          "Total interest ($)"
+        ]
       }
     ],
     "pt-BR": {
@@ -183,7 +207,11 @@
     "examples": [
       {
         "keys": "24 n 1 i 0 PMT 10000 FV PV",
-        "result": "-7875.66"
+        "result": "-7875.66",
+        "caption": [
+          "Valor presente (R$)",
+          "Present value ($)"
+        ]
       }
     ],
     "pt-BR": {
@@ -237,11 +265,20 @@
     "examples": [
       {
         "keys": "12 n 1 i 100 CHS PMT FV",
-        "result": "1268.25"
+        "result": "1268.25",
+        "caption": [
+          "Fim do mês (R$)",
+          "Month end ($)"
+        ]
       },
       {
         "keys": "g 7 12 n 1 i 100 CHS PMT FV",
-        "result": "1280.93"
+        "result": "1280.93",
+        "caption": [
+          "Início do mês (R$)",
+          "Month start ($)"
+        ],
+        "indicator": "BEGIN"
       }
     ],
     "pt-BR": {
@@ -295,7 +332,11 @@
     "examples": [
       {
         "keys": "100 PV 1 i 12 n FV CHS 100 −",
-        "result": "12.68"
+        "result": "12.68",
+        "caption": [
+          "Taxa anual (%)",
+          "Annual rate (%)"
+        ]
       }
     ],
     "pt-BR": {
@@ -340,62 +381,285 @@
     }
   },
   {
+    "layout": "comparison",
+    "model": "hp12c",
+    "models": [
+      "hp12c",
+      "hp12c-platinum"
+    ],
+    "symbol": "stack",
+    "related": [
+      "algebraic-rpn-hp-12c-platinum",
+      "successive-discounts-hp-12c",
+      "fixed-payment-hp-12c"
+    ],
+    "examples": [
+      {
+        "keys": "200 ENTER 15 % −",
+        "result": "170.00",
+        "caption": [
+          "Preço final (R$)",
+          "Final price ($)"
+        ],
+        "indicator": "",
+        "section": 1,
+        "model": "hp12c"
+      },
+      {
+        "keys": "200 ENTER 15 % −",
+        "result": "170.00",
+        "caption": [
+          "Preço final (R$)",
+          "Final price ($)"
+        ],
+        "indicator": "RPN",
+        "section": 1,
+        "model": "hp12c-platinum"
+      }
+    ],
+    "pt-BR": {
+      "slug": "hp-12c-gold-ou-platinum",
+      "title": "HP 12C Gold ou Platinum? Teclado e modos de cálculo | RPN Kit",
+      "heading": "HP 12C Gold ou Platinum: quais são as diferenças?",
+      "description": "A Gold usa RPN. A Platinum também aceita o modo algébrico. Compare os teclados e teste o mesmo desconto nas duas antes de escolher.",
+      "sections": [
+        {
+          "heading": "Como reconhecer cada modelo",
+          "text": "Gold é o nome usado aqui para a HP 12C clássica, com acabamento dourado. A Platinum tem painel prateado e duas legendas que fazem diferença no uso diário. Procure RPN sobre CHS e ALG sobre EEX."
+        },
+        {
+          "heading": "O mesmo desconto nas duas calculadoras",
+          "text": "Parta de uma sessão nova em RPN. Um produto custa R$ 200 e tem 15% de desconto. Depois de %, confira R$ 30. Subtraia o desconto do preço inicial. O resultado é R$ 170, equivalente a 200 × 0,85. A Platinum exibe RPN para identificar o modo."
+        },
+        {
+          "heading": "Qual faz sentido para a sua rotina?",
+          "text": "Se seu curso usa a sequência número, ENTER, número e operação, a clássica acompanha esse roteiro sem trocar de modo. Se você divide a calculadora com quem prefere escrever o sinal entre os números, a Platinum permite alternar. Em ambos os casos, taxas e prazos precisam estar na mesma unidade."
+        },
+        {
+          "heading": "O que muda entre o aparelho e o RPN Kit?",
+          "text": "O RPN Kit é um aplicativo independente, sem vínculo com a HP. No app, os modelos mantêm registros e históricos separados. Na web, cada prévia é uma sessão de prática. Limites de memória, velocidade e recursos de programação de uma edição física não determinam o comportamento do app. Consulte o manual da edição antes de comprar um aparelho."
+        }
+      ],
+      "rows": [
+        [
+          "Entrada",
+          "RPN",
+          "RPN ou ALG"
+        ],
+        [
+          "Painel",
+          "Dourado",
+          "Prateado"
+        ],
+        [
+          "7 + 5",
+          "7 ENTER 5 +",
+          "Em ALG, 7 + 5 ENTER"
+        ],
+        [
+          "Finanças",
+          "TVM, fluxos de caixa e amortização",
+          "TVM, fluxos de caixa e amortização"
+        ]
+      ]
+    },
+    "en": {
+      "slug": "hp-12c-gold-vs-platinum",
+      "title": "HP 12C Gold vs Platinum keyboards and input modes | RPN Kit",
+      "heading": "HP 12C Gold vs Platinum: what’s the difference?",
+      "description": "The Gold uses RPN. The Platinum also offers algebraic entry. Compare the key layouts and try the same discount on both calculators before choosing.",
+      "sections": [
+        {
+          "heading": "How to recognize each model",
+          "text": "Gold refers here to the classic HP 12C with a gold faceplate. The Platinum has a silver panel and two extra mode labels that change everyday use. Look for RPN above CHS and ALG above EEX."
+        },
+        {
+          "heading": "Try the same discount on both",
+          "text": "Start a fresh session in RPN. A $200 item is 15% off. Check for $30 after pressing %. Subtract the discount from the sticker price. Both displays show $170, the same as 200 × 0.85. The Platinum also shows its RPN indicator."
+        },
+        {
+          "heading": "Which fits your routine?",
+          "text": "If your course teaches number, ENTER, number and operator, the classic follows that pattern without a mode switch. If you share a calculator with someone who likes the operator between the numbers, the Platinum lets you switch. Both require rates and terms in matching time units."
+        },
+        {
+          "heading": "How does RPN Kit differ from the hardware?",
+          "text": "RPN Kit is an independent app with no affiliation with HP. In the app the two models keep separate registers and histories. Each browser preview is a practice session. Memory limits, speed and programming features of a particular physical edition do not establish what the app supports. Check the manual for the exact edition before buying hardware."
+        }
+      ],
+      "rows": [
+        [
+          "Input",
+          "RPN",
+          "RPN or ALG"
+        ],
+        [
+          "Panel",
+          "Gold",
+          "Silver"
+        ],
+        [
+          "7 + 5",
+          "7 ENTER 5 +",
+          "In ALG, 7 + 5 ENTER"
+        ],
+        [
+          "Finance",
+          "TVM, cash flows and amortization",
+          "TVM, cash flows and amortization"
+        ]
+      ]
+    }
+  },
+  {
     "model": "hp12c-platinum",
     "symbol": "stack",
     "related": [
+      "hp-12c-gold-vs-platinum",
       "rpn-calculator-basics",
       "successive-discounts-hp-12c"
     ],
     "examples": [
       {
+        "keys": "7 ENTER 5 +",
+        "result": "12.00",
+        "caption": [
+          "Soma",
+          "Sum"
+        ],
+        "indicator": "RPN",
+        "section": 1,
+        "model": "hp12c-platinum"
+      },
+      {
+        "keys": "f EEX 7 + 5 ENTER",
+        "result": "12.00",
+        "caption": [
+          "Soma",
+          "Sum"
+        ],
+        "indicator": "ALG",
+        "section": 1,
+        "model": "hp12c-platinum"
+      },
+      {
+        "keys": "f EEX 18 − 4 ENTER",
+        "result": "14.00",
+        "caption": [
+          "Subtração",
+          "Difference"
+        ],
+        "indicator": "ALG",
+        "section": 2,
+        "model": "hp12c-platinum"
+      },
+      {
+        "keys": "f EEX f CHS 18 ENTER 4 −",
+        "result": "14.00",
+        "caption": [
+          "Subtração",
+          "Difference"
+        ],
+        "indicator": "RPN",
+        "section": 2,
+        "model": "hp12c-platinum"
+      },
+      {
+        "keys": "f EEX 2 + 3 × 4 ENTER",
+        "result": "20.00",
+        "caption": [
+          "Ordem de entrada",
+          "Entry order"
+        ],
+        "indicator": "ALG",
+        "section": 3,
+        "model": "hp12c-platinum"
+      },
+      {
         "keys": "45 ENTER 15 + 3 ÷",
-        "result": "20.00"
+        "result": "20.00",
+        "caption": [
+          "Cota individual (R$)",
+          "Per person ($)"
+        ],
+        "indicator": "RPN",
+        "section": 4
       },
       {
         "keys": "f EEX 45 + 15 ENTER ÷ 3 ENTER",
-        "result": "20.00"
+        "result": "20.00",
+        "caption": [
+          "Cota individual (R$)",
+          "Per person ($)"
+        ],
+        "indicator": "ALG",
+        "section": 4
       }
     ],
     "pt-BR": {
       "slug": "modo-alg-rpn-hp-12c-platinum",
-      "title": "Alternar entre ALG e RPN na HP 12C Platinum | RPN Kit",
-      "heading": "Como usar ENTER nos modos ALG e RPN da Platinum",
-      "description": "Divida uma despesa de R$ 45 e uma taxa de R$ 15 entre três pessoas. Compare as duas sequências e confira o indicador de modo antes de digitar.",
+      "title": "HP 12C Platinum do modo RPN para ALG e de volta | RPN Kit",
+      "heading": "Como mudar do modo RPN para o algébrico na HP 12C Platinum",
+      "description": "Pressione f e depois EEX para ativar ALG. Para voltar ao modo RPN, pressione f e depois CHS. Confira a sigla no visor antes de fazer a primeira conta.",
       "sections": [
         {
-          "heading": "RPN separa os valores antes da soma",
-          "text": "Na primeira conta, ENTER separa 45 de 15. Ao pressionar +, o subtotal 60 já está no visor. Digite 3 e pressione ÷. O resultado é imediato. A tecla ENTER depois da divisão duplicaria o resultado na pilha."
+          "heading": "Onde ficam ALG e RPN?",
+          "text": "Na Platinum do RPN Kit, procure as legendas douradas acima de CHS e EEX, ao lado de ENTER. Toque nas teclas em sequência, sem segurar f. A HP 12C clássica, com painel dourado, funciona só em RPN."
         },
         {
-          "heading": "ALG conclui a operação pendente",
-          "text": "Na prévia Platinum, pressione f e depois EEX para selecionar ALG. Digite a soma e use ENTER para concluir o subtotal. Em seguida, divida por três e confirme com ENTER de novo. Você deve ler 20 nas duas contas. Multiplique por três para reconciliar o total de R$ 60."
+          "heading": "Quanto é 7 + 5 em cada modo?",
+          "text": "RPN significa Notação Polonesa Reversa. Primeiro vêm os dois números, depois a operação. ENTER separa o 7 do 5, e a tecla + já mostra 12. No modo algébrico (ALG), o sinal fica entre os números. No RPN Kit, ENTER conclui a conta como a tecla de igual."
         },
         {
-          "heading": "Como sair do modo algébrico",
-          "text": "Na Platinum, a legenda RPN está sobre CHS. Use f e CHS e confira o indicador antes de continuar. A HP 12C clássica tem outra função nessa posição. Se o subtotal ficar em 15, confira o modo e se a soma já foi concluída antes da divisão."
+          "heading": "Como voltar a RPN e calcular 18 − 4",
+          "text": "Se ALG já estiver no visor, basta usar f e CHS. O segundo exemplo abaixo ativa ALG primeiro para demonstrar a ida e a volta. Na pilha RPN há quatro níveis, X, Y, Z e T. Ao digitar 18, ENTER e 4, o visor X mostra 4 e Y guarda 18. A subtração calcula Y menos X. Inverter os números daria −14."
+        },
+        {
+          "heading": "Por que 2 + 3 × 4 pode dar 20?",
+          "text": "Na prévia Platinum em ALG, ao pressionar ×, a soma pendente já produz 5. Multiplicar esse subtotal por 4 dá 20. Se a intenção era calcular 2 + (3 × 4), faça 3 × 4 primeiro, confirme 12 e só depois some 2 para obter 14."
+        },
+        {
+          "heading": "Divida uma conta entre três pessoas",
+          "text": "Some R$ 45 de consumo e R$ 15 de taxa. Confira o subtotal de R$ 60 antes de dividir por 3. Em RPN, a tecla + conclui a soma. Em ALG, use ENTER para fechar a soma e novamente para concluir a divisão."
+        },
+        {
+          "heading": "Como evitar uma operação pendente",
+          "text": "Antes de alternar, termine a conta e anote o resultado que deseja guardar. CLx limpa a entrada exibida e não é um seletor de modo. Se perder a sequência, use Reiniciar calculadora apenas na prévia web. Isso limpa a sessão de prática e a Platinum volta a RPN. No aplicativo, confira o modo salvo. No aparelho físico, siga as legendas e o manual da sua edição."
         }
       ]
     },
     "en": {
       "slug": "algebraic-rpn-hp-12c-platinum",
-      "title": "Switch between ALG and RPN on the HP 12C Platinum | RPN Kit",
-      "heading": "What does ENTER do in ALG and RPN on the Platinum?",
-      "description": "Split a $45 bill and a $15 fee three ways. Compare two key sequences and check the mode indicator before you start.",
+      "title": "Switch between RPN and ALG on the HP 12C Platinum | RPN Kit",
+      "heading": "How to switch between RPN and algebraic mode on the HP 12C Platinum",
+      "description": "Press f followed by EEX for ALG. To return to RPN, press f followed by CHS. Check the mode indicator on the display before starting a calculation.",
       "sections": [
         {
-          "heading": "RPN separates the numbers first",
-          "text": "In the first calculation ENTER separates 45 from 15. Pressing + puts the subtotal of 60 on the display straight away. Enter 3 and press ÷. The result is immediate. Pressing ENTER after division would duplicate that result on the stack."
+          "heading": "Where are the ALG and RPN keys?",
+          "text": "On the RPN Kit Platinum, look for the gold legends above CHS and EEX next to ENTER. Press one key at a time without holding f down. The gold-faced classic HP 12C uses RPN only."
         },
         {
-          "heading": "ALG finishes a pending operation",
-          "text": "On the Platinum preview press f followed by EEX to select ALG. Key in the addition and use ENTER to finish the subtotal. Divide by three and confirm with ENTER again. Both calculations give 20. Multiply by three to reconcile the original $60 total."
+          "heading": "How do you add 7 and 5 in each mode?",
+          "text": "RPN stands for Reverse Polish Notation. Both numbers come before the operation. ENTER separates 7 from 5, and pressing + immediately gives 12. In algebraic mode (ALG), the operator goes between the numbers. On RPN Kit, ENTER completes the calculation like an equals key."
         },
         {
-          "heading": "How to leave algebraic mode",
-          "text": "On the Platinum, look for RPN above CHS. Press f then CHS and check the indicator before continuing. The classic HP 12C has a different function there. If you still see 15 where you expected the subtotal, check the mode and finish the sum before dividing."
+          "heading": "Return to RPN and subtract 4 from 18",
+          "text": "If ALG is already visible, just press f then CHS. The second example below activates ALG first to demonstrate the round trip. The RPN stack has four levels, X, Y, Z and T. After 18, ENTER and 4, the display shows 4 in X while Y holds 18. Subtraction computes Y minus X. Swapping the numbers would give −14."
+        },
+        {
+          "heading": "Why can 2 + 3 × 4 give 20?",
+          "text": "In the Platinum web preview in ALG, pressing × completes the pending addition and gives 5. Multiplying that subtotal by 4 gives 20. If you meant 2 + (3 × 4), multiply 3 by 4 first, confirm 12 and then add 2 to get 14."
+        },
+        {
+          "heading": "Split a bill three ways",
+          "text": "Add a $45 bill and a $15 fee. Check the $60 subtotal before dividing by 3. In RPN, + completes the sum. In ALG, use ENTER to finish the sum and again to finish the division."
+        },
+        {
+          "heading": "Avoid carrying a pending operation",
+          "text": "Finish your calculation and record any result you need before switching modes. CLx clears the displayed entry and does not select a mode. If you lose your place, use Reset calculator in the web preview only. It clears the practice session and returns the Platinum to RPN. In the app, check the saved mode. On a physical calculator, follow the labels and manual for your edition."
         }
       ]
-    }
+    },
+    "layout": "modes"
   },
   {
     "model": "ba-ii-plus",
@@ -407,7 +671,11 @@
     "examples": [
       {
         "keys": "3 N 8000 PV 10648 +/− FV CPT I/Y",
-        "result": "10.00"
+        "result": "10.00",
+        "caption": [
+          "Taxa anual (%)",
+          "Annual rate (%)"
+        ]
       }
     ],
     "pt-BR": {
@@ -461,7 +729,11 @@
     "examples": [
       {
         "keys": "5 N 6 I/Y 0 PV 10000 FV CPT PMT",
-        "result": "-1773.96"
+        "result": "-1773.96",
+        "caption": [
+          "Aporte anual (R$)",
+          "Annual deposit ($)"
+        ]
       }
     ],
     "pt-BR": {
@@ -515,7 +787,11 @@
     "examples": [
       {
         "keys": "6 g √x 8 g √x + √x",
-        "result": "10.0000"
+        "result": "10.0000",
+        "caption": [
+          "Diagonal (m)",
+          "Diagonal (m)"
+        ]
       }
     ],
     "pt-BR": {
@@ -569,7 +845,11 @@
     "examples": [
       {
         "keys": "12 Σ+ 16 Σ+ 23 Σ+ 17 Σ+ g 0",
-        "result": "17.0000"
+        "result": "17.0000",
+        "caption": [
+          "Média (min)",
+          "Mean (min)"
+        ]
       }
     ],
     "pt-BR": {
@@ -623,11 +903,23 @@
     "examples": [
       {
         "keys": "sin 30 ) =",
-        "result": "0.5"
+        "result": "0.5",
+        "caption": [
+          "Seno em graus",
+          "Sine in degrees"
+        ],
+        "indicator": "DEG",
+        "expression": "sin(30)"
       },
       {
         "keys": "DRG sin π ÷ 6 ) =",
-        "result": "0.5"
+        "result": "0.5",
+        "caption": [
+          "Seno em radianos",
+          "Sine in radians"
+        ],
+        "indicator": "RAD",
+        "expression": "sin(π÷6)"
       }
     ],
     "pt-BR": {
@@ -681,11 +973,23 @@
     "examples": [
       {
         "keys": "3 a/b 4 + 1 a/b 8 =",
-        "result": "0.875"
+        "result": "0.875",
+        "caption": [
+          "Decimal",
+          "Decimal"
+        ],
+        "indicator": "DEG",
+        "expression": "3/4+1/8"
       },
       {
         "keys": "3 a/b 4 + 1 a/b 8 = S⇔D",
-        "result": "(7)/(8)"
+        "result": "(7)/(8)",
+        "caption": [
+          "Fração",
+          "Fraction"
+        ],
+        "indicator": "DEG",
+        "expression": "3/4+1/8"
       }
     ],
     "pt-BR": {

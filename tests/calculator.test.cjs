@@ -84,7 +84,8 @@ test('Worked guide examples agree with independent formulas and the pinned engin
     'present-value-hp-12c':[-10000/1.01**24],
     'begin-end-hp-12c':[annuity,annuity*1.01],
     'effective-annual-rate-hp-12c':[100*(1.01**12-1)],
-    'algebraic-rpn-hp-12c-platinum':[(45+15)/3,(45+15)/3],
+    'hp-12c-gold-vs-platinum':[200*.85,200*.85],
+    'algebraic-rpn-hp-12c-platinum':[7+5,7+5,18-4,18-4,(2+3)*4,(45+15)/3,(45+15)/3],
     'annual-yield-ba-ii-plus':[100*(Math.cbrt(10648/8000)-1)],
     'savings-deposits-ba-ii-plus':[-10000*.06/(1.06**5-1)],
     'hypotenuse-hp-15c':[Math.hypot(6,8)],
@@ -97,9 +98,10 @@ test('Worked guide examples agree with independent formulas and the pinned engin
   for(const guide of guides){
     const answers=expected[guide.en.slug];
     assert.equal(guide.examples.length,answers.length);
-    guide.examples.forEach(({keys,result},index)=>{
+    guide.examples.forEach(({keys,result,model,indicator},index)=>{
       const labels=keys.split(' ').flatMap(key=>/^\d+$/.test(key)?[...key]:[key]);
-      const frame=press(createSession(guide.model),labels);
+      const frame=press(createSession(model||guide.model),labels);
+      if(indicator)assert.equal(frame.indicators,indicator);
       assert.equal(frame.rejected,false,keys);
       if(result==='(7)/(8)'){
         assert.equal(frame.value,'\\frac{7}{8}');
@@ -109,5 +111,34 @@ test('Worked guide examples agree with independent formulas and the pinned engin
         assert.equal(answers[index].toFixed(result.split('.')[1].length),result,keys);
       }
     });
+  }
+});
+
+test('Introductory guide and calculator page displays reproduce actual operations', () => {
+  const cases = [
+    ['hp12c','17 ENTER 5 −','12.00'],
+    ['hp12c','17 ENTER 5 − 4 ×','48.00'],
+    ['hp12c','24 ENTER 6 ÷','4.00'],
+    ['hp12c','240 ENTER 12 • 5 % −','210.00'],
+    ['hp12c','18 n 0 • 8 i 1500 CHS PV 0 PMT FV','1731.33'],
+    ['hp12c','g 8 7200 PV 12 n 1 • 5 i 0 FV PMT','-660.10'],
+    ['hp12c','5000 CHS g PV 2200 g PMT 3 g FV 10 i f PV','471.07'],
+    ['hp12c','5000 CHS g PV 2200 g PMT 3 g FV 10 i f PV f FV','15.28'],
+    ['hp12c','200 ENTER 15 % −','170.00'],
+    ['hp12c-platinum','f EEX 8 ÷ 2 ENTER','4.00'],
+    ['hp15c','9 √x','3.0000'],
+    ['ba-ii-plus','498 + 7 % =','532.86']
+  ];
+  for(const [model,sequence,result] of cases){
+    const keys=sequence.split(' ').flatMap(key=>/^\d+$/.test(key)?[...key]:[key]);
+    assert.equal(press(createSession(model),keys).value,result,sequence);
+  }
+  for(const [expression,result] of [['sin(30)+sqrt(81)','9.5'],['3/8 + 1/4','0.625'],['sin(30)','0.5']]){
+    const session=createSession('scientific-991');
+    session.press('text:'+expression);
+    const frame=session.press('=');
+    assert.equal(frame.indicators,'DEG');
+    assert.equal(frame.expression,expression);
+    assert.equal(frame.value,result);
   }
 });
