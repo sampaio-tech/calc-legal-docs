@@ -186,6 +186,8 @@ try {
   await screen('guide-desktop');
   await navigate('guias',834,1112);
   await screen('guides-tablet');
+  await navigate('guias',390,844);
+  await screen('guides-mobile');
   await navigate('guias',1440,1250);
   await screen('guides-desktop');
   for (const width of [390,1440]){
@@ -255,7 +257,7 @@ try {
     ).map(element=>element.className+' '+element.textContent.slice(0,15));
   }
   const routes=[...(await readFile('docs/sitemap.xml','utf8')).matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname.replace(/^\/calc-legal-docs\//,'').replace(/^\//,''));
-  assert.equal(routes.length,32);
+  assert.equal(routes.length,58);
   for(const width of [390,834,1440]){
     for(const route of routes){
       await navigate(route,width,950);
@@ -292,6 +294,42 @@ try {
       assert.deepEqual(await evaluate(`[...document.querySelectorAll('button,a,summary,h1,.calculator-key-label,.calculator-key-upper,.calculator-key-lower')].filter(element=>element.clientWidth>0 && element.scrollWidth>element.clientWidth+2).map(element=>element.className+' '+element.textContent.slice(0,25))`),[],route+' at '+width);
     }
   }
+  let sequences=0;
+  for(const index of ['guias','en/guides']){
+    await navigate(index,1440,1000);
+    const paths=await evaluate('[...document.querySelectorAll(".topic .article-card")].map(link=>link.pathname.split("/calc-legal-docs/")[1])');
+    assert.equal(new Set(paths).size,18);
+    for(const path of paths){
+      await navigate(path,390,844);
+      const article=await evaluate(`JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)`);
+      assert.equal(article['@type'],'Article');
+      assert.equal(article.mainEntityOfPage.breadcrumb.itemListElement.length,3);
+      const examples=await evaluate(`[...document.querySelectorAll('.worked')].map(block=>({
+        keys:[...block.querySelectorAll('kbd')].map(node=>node.textContent),
+        result:block.querySelector('strong').textContent
+      }))`);
+      if(!examples.length) continue;
+      if(path.includes('parcela-fixa')) await screen('payment-guide');
+      await evaluate('document.querySelector(".practice").click()');
+      await waitUntil(()=>evaluate('!!document.querySelector(".calculator-reset")'));
+      for(const {keys,result} of examples){
+        const labels=keys.flatMap(key=>/^\d+$/.test(key)?[...key]:[key]);
+        const value=await evaluate(`(() => {
+          document.querySelector('.calculator-reset').click();
+          for(const label of ${JSON.stringify(labels)}){
+            const button=[...document.querySelectorAll('.calculator-key')].find(key=>key.dataset.face===label);
+            if(!button)throw new Error('Missing key '+label);
+            button.click();
+          }
+          return document.querySelector('.calculator-value').textContent.replaceAll(',','');
+        })()`);
+        assert.equal(value,result,path);
+        sequences++;
+      }
+    }
+  }
+  assert.equal(sequences,40);
+  console.log('Verified',sequences,'localized examples through the linked calculators');
   await command('Emulation.setScriptExecutionDisabled',{value:true});
   const pairs=[['guias/como-usar-calculadora-rpn','en/guides/rpn-calculator-basics'],['privacy-policy','en/privacy-policy'],['terms-of-use','en/terms-of-use']];
   for (const pair of pairs) {
@@ -310,7 +348,7 @@ try {
       assert.ok(tree.nodes.some(node=>node.role.value==='link' && !node.ignored));
     }
   }
-  console.log('Passed 32 routes at 390, 834 and 1440, touch navigation and six script-disabled documents.');
+  console.log('Passed 58 routes at 390, 834 and 1440, touch navigation and six script-disabled documents.');
 } finally {
   server.close();
   if (socket) socket.close();

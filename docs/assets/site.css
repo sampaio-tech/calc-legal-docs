@@ -456,3 +456,15 @@ kbd {
   .calculator-reset { font-size: .76rem }
 }
 .landscape .calculator-key-legend { font-size: clamp(.54rem,1.45cqi,.7rem) }
+.topics { display: flex; flex-wrap: wrap; gap: 0 24px; border-block: 1px solid var(--line) }
+.topics a { display: flex; align-items: center; min-height: 48px; font-weight: 550; font-size: .94rem; text-decoration: underline; text-underline-offset: 4px }
+.topic { padding-top: 40px; scroll-margin-top: 8px }
+.topic h2 { margin-bottom: 20px; font-size: clamp(1.35rem,2.2vw,1.85rem) }
+.worked { background: var(--quiet); padding: 14px 18px; margin: 12px 0; border-radius: 8px; font-size: 1rem }
+.worked .sequence { margin: 0 0 8px }
+.worked strong { margin-left: 6px; font-variant-numeric: tabular-nums }
+.article-grid + .text-link { margin-top: 24px }
+@media (max-width: 600px) {
+  .topics { display: grid; gap: 0 }
+  .topics a { min-height: 44px }
+}

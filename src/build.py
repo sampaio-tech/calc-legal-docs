@@ -201,11 +201,21 @@ def structured_data(page: Page) -> dict:
             "description": page.description, "url": url(page.route), "inLanguage": page.language,
             "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE_URL}}
     if page.kind == "article":
+        trail = [(SITE_URL, STRINGS[page.language]["home"]),
+                 (url(guide_index(page.language)), STRINGS[page.language]["guides"]),
+                 (url(page.route), page.heading)]
+        data["isPartOf"]["@id"] = SITE_URL
+        data["mainEntityOfPage"] = {
+            "@type": "WebPage", "@id": url(page.route),
+            "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": index, "name": name, "item": target}
+                for index, (target, name) in enumerate(trail, 1)
+            ]}
+        }
         data.update({"@type": "Article", "headline": page.heading,
                      "author": {"@type": "Organization", "name": BRAND},
                      "publisher": {"@type": "Organization", "name": BRAND,
-                                   "logo": {"@type": "ImageObject", "url": url("assets/images/platinum-icon.webp")}},
-                     "mainEntityOfPage": url(page.route)})
+                                   "logo": {"@type": "ImageObject", "url": url("assets/images/platinum-icon.webp")}}})
     if page.kind == "calculator":
         data.update({"@type": "WebApplication", "name": page.heading,
                      "applicationCategory": "EducationalApplication",
@@ -269,6 +279,8 @@ def model_cards(route: str, language: str, excluded: str | None = None) -> str:
 
 
 def guide_symbol(article: dict) -> str:
+    if "symbol" in article:
+        return icon(article["symbol"])
     slug = article["slug"] if article["lang"] == "en" else article["alternateSlug"]
     return icon({
         "rpn-calculator-basics": "stack",
@@ -280,7 +292,7 @@ def guide_symbol(article: dict) -> str:
 
 
 def article_cards(route: str, language: str, content: list[dict], limit: int | None = None) -> str:
-    heading_tag = "h2" if route == guide_index(language) else "h3"
+    heading_tag = "h3"
     articles = [article for article in content if article["kind"] == "article" and article["lang"] == language]
     if limit is not None:
         articles = articles[:limit]
@@ -348,7 +360,7 @@ def calculator_list(language: str) -> Page:
 
 def key_sequence(sequence: str) -> str:
     keys = sequence.split()
-    if not all(re.fullmatch(r"(?:[0-9]+(?:[.,][0-9]+)?|n|N|I/Y|i|PV|FV|PMT|CHS|ENTER|EEX|f|g|√x|[+×÷%=−])", key) for key in keys):
+    if not all(re.fullmatch(r"(?:[0-9]+(?:[.,][0-9]+)?|n|N|I/Y|i|PV|FV|PMT|CHS|ENTER|EEX|f|g|√x|Δ%|CPT|[+]/−|Σ[+]|a/b|S⇔D|sin|DRG|π|[)]|[+×÷%=−])", key) for key in keys):
         return f"<code>{escape(sequence)}</code>"
     return " ".join(f'<kbd class="key-{key}">{key}</kbd>' if key in ("f", "g") else f"<kbd>{key}</kbd>" for key in keys)
 
@@ -377,8 +389,30 @@ def calculator_page(language: str, model, content: list[dict]) -> Page:
 </div><noscript><p class="no-js-note">{brief["no_js"]}</p></noscript>
 </div><p class="calculator-disclaimer">{brief["preview_notice"]}</p></aside></div></div>
 <section class="section alt"><div class="wrap"><h2>{brief["other_models"]}</h2>{model_cards(route,language,model.key)}</div></section>
-<section class="section"><div class="wrap"><h2>{brief["learn"]}</h2>{article_cards(route,language,content,3)}</div></section>"""
+<section class="section"><div class="wrap"><h2>{brief["learn"]}</h2>{model_guides(route,language,model.key,content)}</div></section>"""
     return Page(route,model_route(other(language),model.key),language,heading+loc(language,": calculadora "+localized(model.label,language).lower(),": "+localized(model.label,language)+" calculator")+" | RPN Kit",description,heading,body,"calculator",True)
+
+
+def model_guides(route: str, language: str, model: str, content: list[dict]) -> str:
+    relevant = [item for item in content if item.get("model") == model]
+    return article_cards(route, language, relevant) + f'<a class="text-link" href="{href(route,guide_index(language))}">{STRINGS[language]["all_guides"]}{icon("forward")}</a>'
+
+
+def guide_sections(route: str, language: str, content: list[dict]) -> str:
+    groups = [
+        ("overview", ("Fundamentos", "Core concepts"), {None}),
+        ("hp12c", ("Finanças na HP 12C e Platinum", "Finance on the HP 12C and Platinum"), {"hp12c","hp12c-platinum"}),
+        ("business", ("BA II Plus", "BA II Plus"), {"ba-ii-plus"}),
+        ("science", ("HP 15C e Scientific 991", "HP 15C and Scientific 991"), {"hp15c","scientific-991"}),
+    ]
+    links = []
+    sections = []
+    for anchor, titles, models in groups:
+        title = localized(titles, language)
+        links.append(f'<a href="#{anchor}">{title}</a>')
+        articles = [entry for entry in content if entry.get("model") in models]
+        sections.append(f'<section class="topic" id="{anchor}"><h2>{title}</h2>{article_cards(route,language,articles)}</section>')
+    return f'<nav class="topics" aria-label="{loc(language,"Assuntos","Topics")}">{"".join(links)}</nav>{"".join(sections)}'
 
 
 def guide_list(language: str, content: list[dict]) -> Page:
@@ -386,7 +420,7 @@ def guide_list(language: str, content: list[dict]) -> Page:
     heading=loc(language,"Guias de calculadoras","Calculator guides")
     description=loc(language,"Aprenda a usar calculadoras financeiras e científicas: RPN, juros, amortização, VPL, TIR e funções matemáticas.","Learn to use financial and scientific calculators: RPN, interest, amortization, NPV, IRR and mathematical functions.")
     body=f"""<div class="wrap list-page">{breadcrumb(route,language,heading)}<div class="inner-hero"><div class="eyebrow">RPN Kit · {STRINGS[language]["guides"]}</div><h1>{heading}</h1><p>{description}</p></div>
-{article_cards(route,language,content)}<p class="notice">{STRINGS[language]["education"]}</p></div>"""
+{guide_sections(route,language,content)}<p class="notice">{STRINGS[language]["education"]}</p></div>"""
     return Page(route,guide_index(other(language)),language,heading+" | RPN Kit",description,heading,body)
 
 
@@ -403,6 +437,42 @@ def download_page(language: str) -> Page:
 <section class="store-card">{icon("devices")}<h2>iPhone / iPad</h2>{app_link}</section></div><p class="notice">{text["store_notice"]} {text["independent"]}</p>
 <div class="action-row">{button(route,calculator_index(language),text["test"],"secondary")}</div></div>"""
     return Page(route,download_route(other(language)),language,heading+" | RPN Kit",description,heading,body)
+
+
+def worked_guides(articles: list[dict]) -> list[dict]:
+    guides = json.loads((ROOT / "content/guides.json").read_text(encoding="utf-8"))
+    documents = []
+    for language in LANGUAGES:
+        lookup = {entry["slug"] if language == "en" else entry["alternateSlug"]: entry
+                  for entry in articles if entry["kind"] == "article" and entry["lang"] == language}
+        lookup.update({guide["en"]["slug"]: guide[language] for guide in guides})
+        for guide in guides:
+            copy = guide[language]
+            route = guide_index(language) + copy["slug"] + "/"
+            model = next(item for item in MODELS if item.key == guide["model"])
+            target = href(route, model_route(language, model.key))
+            start = loc(language, "Abra a prévia web da", "Open the web preview for the")
+            instruction = loc(language, "Comece cada sequência com a prévia reiniciada. Digite os números um algarismo por vez.",
+                              "Start each sequence with a reset preview. Enter numbers one digit at a time.")
+            body = []
+            for index, section in enumerate(copy["sections"]):
+                body.append(f'<h2>{escape(section["heading"])}</h2><p>{escape(section["text"])}</p>')
+                if index == 0:
+                    body.append(f'<p>{start} <a class="practice" href="{target}">{escape(model.name)}</a>. {instruction}</p>')
+                    for example in guide["examples"]:
+                        result = loc(language, "Visor", "Display")
+                        body.append(f'<div class="worked"><div class="sequence">{key_sequence(example["keys"])}</div>{result} <strong>{escape(example["result"])}</strong></div>')
+            body.append(f'<h2>{loc(language,"Guias relacionados","Related guides")}</h2><ul>')
+            for slug in guide["related"]:
+                related = lookup[slug]
+                link = href(route, guide_index(language) + related["slug"] + "/")
+                body.append(f'<li><a href="{link}">{escape(related["heading"])}</a></li>')
+            body.append("</ul>")
+            if model.key not in ("hp15c", "scientific-991"):
+                body.append(f'<p class="notice">{STRINGS[language]["education"]}</p>')
+            documents.append({**copy, "html": "".join(body), "lang": language, "kind": "article",
+                              "alternateSlug": guide[other(language)]["slug"], "model": model.key, "symbol": guide["symbol"]})
+    return documents
 
 
 def reading_layout(document: dict) -> str:
@@ -443,6 +513,7 @@ def build() -> None:
     content=json.loads(source.read_text(encoding="utf-8")) if source.exists() else []
     if not content:
         print("Draft generation: authored content pending.")
+    content.extend(worked_guides(content))
     pages=[]
     for language in LANGUAGES:
         pages.extend((homepage(language,content),calculator_list(language),guide_list(language,content),download_page(language)))

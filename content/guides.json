@@ -1,0 +1,732 @@
+[
+  {
+    "model": "hp12c",
+    "symbol": "growth",
+    "related": [
+      "percent-change-hp-12c",
+      "rpn-calculator-basics"
+    ],
+    "examples": [
+      {
+        "keys": "500 ENTER 20 % − 10 % −",
+        "result": "360.00"
+      },
+      {
+        "keys": "500 ENTER 360 Δ%",
+        "result": "-28.00"
+      }
+    ],
+    "pt-BR": {
+      "slug": "descontos-sucessivos-hp-12c",
+      "title": "Descontos sucessivos na HP 12C com a tecla % | RPN Kit",
+      "heading": "Quanto valem dois descontos seguidos de 20% e 10%?",
+      "description": "Um produto de R$ 500 sai por R$ 360. Use a HP 12C para conferir o preço final e calcular o desconto único equivalente de 28%.",
+      "sections": [
+        {
+          "heading": "O preço que entra no segundo desconto",
+          "text": "A loja oferece 20% sobre a etiqueta e um cupom de 10% sobre o preço já reduzido. Primeiro, a tecla % calcula R$ 100. Subtraia esse valor para obter R$ 400. Esse é o número que deve estar no visor antes de digitar 10. A segunda redução vale R$ 40."
+        },
+        {
+          "heading": "Como conferir o desconto da oferta",
+          "text": "Na segunda sequência, informe o preço original antes do preço final. A tecla Δ% mostra −28 porque o valor diminuiu. Outra forma de verificar é multiplicar as partes do preço que sobraram. Como 0,80 × 0,90 = 0,72, você paga 72% da etiqueta."
+        },
+        {
+          "heading": "Quando somar os percentuais muda a compra",
+          "text": "Somar 20 e 10 daria R$ 350, dez reais a menos. Essa conta só serviria se ambos os descontos incidissem sobre os R$ 500 iniciais. Se o cupom tiver um teto de R$ 25, por exemplo, desconte apenas R$ 25 dos R$ 400. O preço sobe para R$ 375."
+        }
+      ]
+    },
+    "en": {
+      "slug": "successive-discounts-hp-12c",
+      "title": "Successive discounts with the HP 12C percent key | RPN Kit",
+      "heading": "What do 20% off and an extra 10% off add up to?",
+      "description": "A $500 item drops to $360. Use the HP 12C to check the checkout price and turn the two discounts into a single 28% reduction.",
+      "sections": [
+        {
+          "heading": "Which price gets the second discount?",
+          "text": "The store takes 20% off the sticker price, then applies a 10% coupon to the reduced price. The first press of % gives $100. Subtract that amount to leave $400 on the display before entering 10. The coupon takes off another $40."
+        },
+        {
+          "heading": "Check the advertised saving",
+          "text": "In the second calculation, enter the original price first and the amount paid second. The Δ% key returns −28 because the price fell. You can also multiply the shares of the price left after each reduction. Since 0.80 × 0.90 = 0.72, you pay 72% of the original price."
+        },
+        {
+          "heading": "When the coupon has a limit",
+          "text": "Adding 20 and 10 would give a price of $350, ten dollars too low. That would require both discounts to apply to the original $500. Check the fine print too. If the coupon is capped at $25, subtract just $25 from $400 for a final price of $375."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c",
+    "symbol": "growth",
+    "related": [
+      "successive-discounts-hp-12c",
+      "effective-annual-rate-hp-12c"
+    ],
+    "examples": [
+      {
+        "keys": "80 ENTER 92 Δ%",
+        "result": "15.00"
+      },
+      {
+        "keys": "92 ENTER 80 Δ%",
+        "result": "-13.04"
+      }
+    ],
+    "pt-BR": {
+      "slug": "variacao-percentual-hp-12c",
+      "title": "Variação percentual na HP 12C com Δ% | RPN Kit",
+      "heading": "Como medir um aumento e a queda para voltar ao preço inicial",
+      "description": "Uma mensalidade passou de R$ 80 para R$ 92. Veja por que o aumento de 15% é revertido por uma queda de apenas 13,04% e em que ordem usar Δ%.",
+      "sections": [
+        {
+          "heading": "Qual valor vem antes de ENTER?",
+          "text": "Comece pelo valor de referência. Para medir o reajuste, digite 80 e pressione ENTER. Digite 92 e pressione Δ%. O resultado já é uma porcentagem. Para descobrir a redução necessária para voltar ao preço antigo, faça o caminho inverso na segunda conta."
+        },
+        {
+          "heading": "Os mesmos doze reais têm pesos diferentes",
+          "text": "Na ida, a diferença de R$ 12 é dividida por 80. Na volta, a diferença é −R$ 12 sobre 92. A fórmula é 100 × (novo − antigo) ÷ antigo. O segundo resultado exato é aproximadamente −13,043478%. Arredonde só ao apresentar."
+        },
+        {
+          "heading": "Quando a base é zero ou uma taxa",
+          "text": "Se uma assinatura grátis passa a custar R$ 12, informe o aumento em reais. Dividir por zero não define uma variação percentual. Já uma taxa que sobe de 8% para 10% cresce dois pontos percentuais, ou 25% em relação aos 8% anteriores."
+        }
+      ]
+    },
+    "en": {
+      "slug": "percent-change-hp-12c",
+      "title": "HP 12C percent change using Δ% | RPN Kit",
+      "heading": "How much must a price fall to undo a 15% increase?",
+      "description": "A monthly fee rises from $80 to $92. Reverse the inputs on the HP 12C to see why the return trip takes a 13.04% decrease.",
+      "sections": [
+        {
+          "heading": "Which number goes before ENTER?",
+          "text": "Start with the reference value. To measure the rise, enter 80 and press ENTER. Enter 92 and press Δ%. The result is already a percentage. For the drop needed to restore the old price, use the second sequence with the values reversed."
+        },
+        {
+          "heading": "The same twelve dollars have two different weights",
+          "text": "The rise is $12 divided by 80. On the way back the change is −$12 divided by 92. Use 100 × (new − old) ÷ old. The second result is approximately −13.043478%, so keep the full precision until you report the answer."
+        },
+        {
+          "heading": "What if the starting value is zero or a rate?",
+          "text": "When a free subscription becomes a $12 plan, report the dollar increase. A percentage change from zero is undefined. If an interest rate goes from 8% to 10%, the change is two percentage points, or a 25% increase relative to the original 8%."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c",
+    "symbol": "loan",
+    "related": [
+      "price-sac-loan-amortization",
+      "begin-end-hp-12c"
+    ],
+    "examples": [
+      {
+        "keys": "g 8 12 n 1 i 12000 PV 0 FV PMT",
+        "result": "-1066.19"
+      },
+      {
+        "keys": "12 n 1 i 12000 PV 0 FV PMT 12 × CHS 12000 −",
+        "result": "794.23"
+      }
+    ],
+    "pt-BR": {
+      "slug": "parcela-fixa-pmt-hp-12c",
+      "title": "Parcela fixa e juros totais com PMT na HP 12C | RPN Kit",
+      "heading": "Como calcular a prestação e os juros totais na HP 12C",
+      "description": "Financie R$ 12.000 em 12 meses a 1% ao mês. Calcule a prestação com PMT e entenda por que multiplicar o valor exibido por 12 pode perder centavos.",
+      "sections": [
+        {
+          "heading": "Primeira prestação em um mês",
+          "text": "O dinheiro entra hoje e a primeira parcela vence daqui a um mês. Selecione END com g e 8. Use 12 períodos, taxa 1 e saldo final zero. O valor recebido entra positivo em PV. A prestação de R$ 1.066,19 sai do caixa, por isso aparece negativa."
+        },
+        {
+          "heading": "O que o visor arredondou",
+          "text": "A prestação teórica é 12.000 × 0,01 ÷ (1 − 1,01⁻¹²), cerca de R$ 1.066,18546. A segunda sequência usa o resultado mantido na memória, multiplica por 12, troca o sinal e desconta o principal. São R$ 794,23 de juros. Refazer a conta com 1.066,19 daria R$ 794,28."
+        },
+        {
+          "heading": "Como comparar com uma proposta",
+          "text": "Confira se a primeira prestação é paga no ato e se o saldo financiado inclui tarifas. Um contrato pode ajustar a última parcela para absorver o arredondamento. O exemplo exclui seguros, tarifas e tributos e não calcula o custo efetivo total."
+        }
+      ]
+    },
+    "en": {
+      "slug": "fixed-payment-hp-12c",
+      "title": "HP 12C loan payment and total interest with PMT | RPN Kit",
+      "heading": "How to calculate a fixed payment and total loan interest",
+      "description": "Borrow $12,000 for 12 months at 1% per month. Find the payment with PMT and see why multiplying the displayed payment by 12 can cost a few cents.",
+      "sections": [
+        {
+          "heading": "First payment one month from today",
+          "text": "You receive cash now and pay at the end of each month. Select END with g and 8. Enter 12 periods, a rate of 1 and a zero final balance. Cash received is positive in PV. The $1,066.19 payment is an outflow, so it carries a minus sign."
+        },
+        {
+          "heading": "What the display rounded away",
+          "text": "The exact payment is 12,000 × 0.01 ÷ (1 − 1.01⁻¹²), about $1,066.18546. The second calculation uses the stored result, multiplies by 12, reverses the sign and subtracts the principal. Interest comes to $794.23. Retyping 1,066.19 would give $794.28."
+        },
+        {
+          "heading": "Comparing a lender’s quote",
+          "text": "Check whether the first payment is due immediately and whether fees are financed. A lender may adjust the final payment to absorb rounding. This example excludes insurance, fees and taxes. The payment alone cannot tell you the all-in borrowing cost."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c",
+    "symbol": "cash",
+    "related": [
+      "compound-interest-calculator",
+      "annual-yield-ba-ii-plus"
+    ],
+    "examples": [
+      {
+        "keys": "24 n 1 i 0 PMT 10000 FV PV",
+        "result": "-7875.66"
+      }
+    ],
+    "pt-BR": {
+      "slug": "valor-presente-pv-hp-12c",
+      "title": "Valor presente de um recebimento futuro na HP 12C | RPN Kit",
+      "heading": "Quanto valem hoje R$ 10.000 daqui a dois anos?",
+      "description": "Use PV para trazer um pagamento único a valor presente e comparar uma oferta à vista com um recebimento futuro à taxa de 1% ao mês.",
+      "sections": [
+        {
+          "heading": "Um único recebimento no mês 24",
+          "text": "Imagine que você pode receber R$ 7.900 hoje ou R$ 10.000 em dois anos. Para medir as opções na mesma data, adote uma taxa de comparação de 1% ao mês e conte 24 meses. Informe zero em PMT porque não há parcelas entre hoje e o vencimento."
+        },
+        {
+          "heading": "Por que PV aparece negativo?",
+          "text": "A HP 12C trata os R$ 10.000 futuros como entrada. O valor negativo representa quanto seria preciso desembolsar hoje para produzir essa entrada. Divida 10.000 por 1,01²⁴ para conferir o equivalente de R$ 7.875,66."
+        },
+        {
+          "heading": "A diferença que decide a comparação",
+          "text": "Na taxa escolhida, a oferta imediata supera o equivalente futuro em R$ 24,34. A margem é pequena e depende da taxa de desconto. Se houver risco de atraso, impostos ou custos diferentes, compare os recebimentos líquidos e refaça o cálculo. Usar 2 em n com uma taxa mensal descontaria apenas dois meses."
+        }
+      ]
+    },
+    "en": {
+      "slug": "present-value-hp-12c",
+      "title": "Discount a future payment with PV on the HP 12C | RPN Kit",
+      "heading": "What is $10,000 due in two years worth today?",
+      "description": "Find the present value of one future payment and compare it with a cash offer today using a monthly discount rate of 1%.",
+      "sections": [
+        {
+          "heading": "One payment in month 24",
+          "text": "Suppose you could collect $7,900 today or $10,000 in two years. Put both choices on today’s date using a comparison rate of 1% a month. Count 24 months and enter zero for PMT because nothing changes hands between today and maturity."
+        },
+        {
+          "heading": "Why does PV have a minus sign?",
+          "text": "The HP 12C treats the future $10,000 as money coming in. The negative value tells you what you would have to pay out now to produce that inflow. Divide 10,000 by 1.01²⁴ to check the equivalent amount of $7,875.66."
+        },
+        {
+          "heading": "How close are the two offers?",
+          "text": "At this rate, the immediate offer is worth $24.34 more. That narrow difference depends on your discount rate. If collection risk, tax or fees differ, compare net receipts and rerun the calculation. Entering 2 for n with a monthly rate would discount only two months."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c",
+    "symbol": "cash",
+    "related": [
+      "fixed-payment-hp-12c",
+      "savings-deposits-ba-ii-plus"
+    ],
+    "examples": [
+      {
+        "keys": "12 n 1 i 100 CHS PMT FV",
+        "result": "1268.25"
+      },
+      {
+        "keys": "g 7 12 n 1 i 100 CHS PMT FV",
+        "result": "1280.93"
+      }
+    ],
+    "pt-BR": {
+      "slug": "begin-end-hp-12c",
+      "title": "BEGIN e END na HP 12C para pagamentos antecipados | RPN Kit",
+      "heading": "Quando usar BEGIN ou END na HP 12C?",
+      "description": "Doze depósitos de R$ 100 rendem R$ 12,68 a mais quando feitos no começo de cada mês a 1% ao mês. Veja como escolher o modo pela data do primeiro depósito.",
+      "sections": [
+        {
+          "heading": "Desenhe a linha do tempo",
+          "text": "Com saldo inicial zero, compare o montante no fim do mês 12. Em END, os depósitos acontecem nos meses 1 a 12. O último entra no próprio dia da avaliação. Em BEGIN, eles acontecem nos meses 0 a 11. O primeiro é feito hoje. Use CHS porque o depósito sai da sua conta."
+        },
+        {
+          "heading": "Um mês extra para cada depósito",
+          "text": "A primeira conta usa o padrão END da prévia. A segunda ativa BEGIN com g e 7. Confira o indicador no visor. Em END, o montante é 100 × (1,01¹² − 1) ÷ 0,01. Em BEGIN, multiplique esse valor por 1,01. O número de depósitos permanece igual."
+        },
+        {
+          "heading": "Entrada e primeira parcela são a mesma coisa?",
+          "text": "Uma entrada separada que reduz o valor financiado não transforma automaticamente as demais prestações em antecipadas. Veja quando vence a primeira das parcelas iguais. Para voltar ao modo de fim de período, use g e 8. No caso de um único pagamento futuro, com PMT zero, a escolha não altera a conta."
+        }
+      ]
+    },
+    "en": {
+      "slug": "begin-end-hp-12c",
+      "title": "HP 12C BEGIN and END payment timing | RPN Kit",
+      "heading": "Should you use BEGIN or END on the HP 12C?",
+      "description": "Twelve $100 deposits earn an extra $12.68 when made at the start of each month at 1% monthly interest. Choose the mode from the first payment date.",
+      "sections": [
+        {
+          "heading": "Draw the timeline",
+          "text": "Start with a zero balance and value both accounts at the end of month 12. In END, deposits fall in months 1 through 12. The last arrives on the valuation date. In BEGIN, deposits fall in months 0 through 11. The first leaves your account today. Use CHS for that outflow."
+        },
+        {
+          "heading": "One extra month for every deposit",
+          "text": "The first calculation uses the browser’s default END setting. The second activates BEGIN with g and 7. Look for the indicator on the display. The END balance is 100 × (1.01¹² − 1) ÷ 0.01. Multiply by 1.01 for BEGIN. The number of deposits stays the same."
+        },
+        {
+          "heading": "Does a down payment count?",
+          "text": "A separate down payment that reduces the amount financed does not automatically put the rest of the loan in BEGIN mode. Check when the first equal installment falls due. Use g and 8 to return to END. Timing mode has no effect on a single lump sum with zero PMT."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c",
+    "symbol": "growth",
+    "related": [
+      "annual-yield-ba-ii-plus",
+      "compound-interest-calculator"
+    ],
+    "examples": [
+      {
+        "keys": "100 PV 1 i 12 n FV CHS 100 −",
+        "result": "12.68"
+      }
+    ],
+    "pt-BR": {
+      "slug": "taxa-mensal-anual-efetiva-hp-12c",
+      "title": "Converter juros mensais em taxa anual efetiva na HP 12C | RPN Kit",
+      "heading": "Quanto é 1% ao mês em juros anuais?",
+      "description": "Calcule a taxa efetiva anual usando uma base de 100 na HP 12C. Entenda a diferença entre 12% nominais e 12,68% efetivos com capitalização mensal.",
+      "sections": [
+        {
+          "heading": "Por que começar com cem?",
+          "text": "Se a base é R$ 100, cada real de rendimento corresponde a um ponto percentual do capital inicial. Use 1 em i e 12 em n. Não há depósitos adicionais. FV mostra o saldo com sinal contrário ao de PV. CHS torna o saldo positivo antes de subtrair os 100 iniciais."
+        },
+        {
+          "heading": "De onde vêm os 0,68 ponto extra?",
+          "text": "A cada mês o rendimento anterior também rende. O fator anual é 1,01¹² = 1,126825… Subtraia 1 e multiplique por 100 para obter 12,6825…%. Somar doze vezes 1% dá a taxa nominal anual nessa convenção."
+        },
+        {
+          "heading": "E para converter no sentido inverso?",
+          "text": "Para uma taxa anual efetiva de 12%, use 100 × (1,12^(1/12) − 1), cerca de 0,9489% ao mês. Dividir por 12 serviria para a taxa nominal com doze capitalizações iguais. Confira qual delas aparece na proposta e compare taxas na mesma base de tempo."
+        }
+      ]
+    },
+    "en": {
+      "slug": "effective-annual-rate-hp-12c",
+      "title": "Convert a monthly rate to an effective annual rate on the HP 12C | RPN Kit",
+      "heading": "What does 1% per month earn over a year?",
+      "description": "Use a starting balance of 100 to distinguish a nominal annual rate of 12% from an effective annual return of 12.68% with monthly compounding.",
+      "sections": [
+        {
+          "heading": "Why start with one hundred?",
+          "text": "On a $100 base, each dollar earned is one percentage point of the original balance. Enter 1 for i and 12 for n. There are no extra deposits. FV displays the ending balance with the opposite sign to PV. CHS makes it positive before you subtract the original 100."
+        },
+        {
+          "heading": "Where does the extra 0.68 percentage point come from?",
+          "text": "Each month earns interest on prior interest. The annual growth factor is 1.01¹² = 1.126825… Subtract 1 and multiply by 100 for 12.6825…%. Adding twelve monthly rates of 1% gives the nominal annual rate under this convention."
+        },
+        {
+          "heading": "How do you reverse the conversion?",
+          "text": "For an effective annual rate of 12%, use 100 × (1.12^(1/12) − 1), about 0.9489% per month. Dividing by 12 would work for a nominal rate quoted with twelve equal compounding periods. Check which rate is being quoted before comparing offers."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp12c-platinum",
+    "symbol": "stack",
+    "related": [
+      "rpn-calculator-basics",
+      "successive-discounts-hp-12c"
+    ],
+    "examples": [
+      {
+        "keys": "45 ENTER 15 + 3 ÷",
+        "result": "20.00"
+      },
+      {
+        "keys": "f EEX 45 + 15 ENTER ÷ 3 ENTER",
+        "result": "20.00"
+      }
+    ],
+    "pt-BR": {
+      "slug": "modo-alg-rpn-hp-12c-platinum",
+      "title": "Alternar entre ALG e RPN na HP 12C Platinum | RPN Kit",
+      "heading": "Como usar ENTER nos modos ALG e RPN da Platinum",
+      "description": "Divida uma despesa de R$ 45 e uma taxa de R$ 15 entre três pessoas. Compare as duas sequências e confira o indicador de modo antes de digitar.",
+      "sections": [
+        {
+          "heading": "RPN separa os valores antes da soma",
+          "text": "Na primeira conta, ENTER separa 45 de 15. Ao pressionar +, o subtotal 60 já está no visor. Digite 3 e pressione ÷. O resultado é imediato. A tecla ENTER depois da divisão duplicaria o resultado na pilha."
+        },
+        {
+          "heading": "ALG conclui a operação pendente",
+          "text": "Na prévia Platinum, pressione f e depois EEX para selecionar ALG. Digite a soma e use ENTER para concluir o subtotal. Em seguida, divida por três e confirme com ENTER de novo. Você deve ler 20 nas duas contas. Multiplique por três para reconciliar o total de R$ 60."
+        },
+        {
+          "heading": "Como sair do modo algébrico",
+          "text": "Na Platinum, a legenda RPN está sobre CHS. Use f e CHS e confira o indicador antes de continuar. A HP 12C clássica tem outra função nessa posição. Se o subtotal ficar em 15, confira o modo e se a soma já foi concluída antes da divisão."
+        }
+      ]
+    },
+    "en": {
+      "slug": "algebraic-rpn-hp-12c-platinum",
+      "title": "Switch between ALG and RPN on the HP 12C Platinum | RPN Kit",
+      "heading": "What does ENTER do in ALG and RPN on the Platinum?",
+      "description": "Split a $45 bill and a $15 fee three ways. Compare two key sequences and check the mode indicator before you start.",
+      "sections": [
+        {
+          "heading": "RPN separates the numbers first",
+          "text": "In the first calculation ENTER separates 45 from 15. Pressing + puts the subtotal of 60 on the display straight away. Enter 3 and press ÷. The result is immediate. Pressing ENTER after division would duplicate that result on the stack."
+        },
+        {
+          "heading": "ALG finishes a pending operation",
+          "text": "On the Platinum preview press f followed by EEX to select ALG. Key in the addition and use ENTER to finish the subtotal. Divide by three and confirm with ENTER again. Both calculations give 20. Multiply by three to reconcile the original $60 total."
+        },
+        {
+          "heading": "How to leave algebraic mode",
+          "text": "On the Platinum, look for RPN above CHS. Press f then CHS and check the indicator before continuing. The classic HP 12C has a different function there. If you still see 15 where you expected the subtotal, check the mode and finish the sum before dividing."
+        }
+      ]
+    }
+  },
+  {
+    "model": "ba-ii-plus",
+    "symbol": "growth",
+    "related": [
+      "effective-annual-rate-hp-12c",
+      "present-value-hp-12c"
+    ],
+    "examples": [
+      {
+        "keys": "3 N 8000 PV 10648 +/− FV CPT I/Y",
+        "result": "10.00"
+      }
+    ],
+    "pt-BR": {
+      "slug": "descobrir-taxa-juros-ba-ii-plus",
+      "title": "Descobrir a taxa de juros com CPT I/Y na BA II Plus | RPN Kit",
+      "heading": "Qual taxa transforma R$ 8.000 em R$ 10.648 em três anos?",
+      "description": "Use CPT e I/Y na BA II Plus para encontrar o rendimento anual composto de um investimento sem pagamentos intermediários.",
+      "sections": [
+        {
+          "heading": "Defina a unidade de N",
+          "text": "Considere três períodos de um ano e capitalização anual. A prévia reiniciada usa um período por ano e PMT zero. Registre 3 em N. Se estiver repetindo o exercício em outro aparelho, confira P/Y e C/Y antes de usar a mesma sequência."
+        },
+        {
+          "heading": "Por que inverter o sinal de FV?",
+          "text": "Adote a perspectiva de quem recebe R$ 8.000 hoje e paga R$ 10.648 no vencimento. Use +/− antes de FV. Da perspectiva do investidor, ambos os sinais seriam invertidos, com a mesma taxa. Para resolver a incógnita, pressione CPT antes de I/Y."
+        },
+        {
+          "heading": "Confira pela raiz cúbica",
+          "text": "O saldo final é 1,331 vez o inicial. A raiz cúbica de 1,331 é 1,1. Tirando a unidade, restam 10% ao ano. Dividir o ganho acumulado de 33,1% por três produziria uma média simples. Se houver aportes no caminho, a razão entre os saldos já não isola o rendimento."
+        }
+      ]
+    },
+    "en": {
+      "slug": "annual-yield-ba-ii-plus",
+      "title": "Solve for annual interest with CPT I/Y on the BA II Plus | RPN Kit",
+      "heading": "What rate turns $8,000 into $10,648 in three years?",
+      "description": "Use CPT and I/Y to recover a compound annual return from two balances on the BA II Plus when no payments occur in between.",
+      "sections": [
+        {
+          "heading": "Choose the period for N",
+          "text": "Use three one-year periods with annual compounding. A fresh browser session starts with one period per year and zero PMT. Store 3 in N. If you repeat the calculation on another device, check P/Y and C/Y before using the same sequence."
+        },
+        {
+          "heading": "Why reverse the sign of FV?",
+          "text": "Take the borrower’s perspective. Receive $8,000 today and pay $10,648 at maturity. Press +/− before FV. An investor would reverse both signs and recover the same rate. To solve for the unknown, press CPT before I/Y."
+        },
+        {
+          "heading": "Check with a cube root",
+          "text": "The ending balance is 1.331 times the starting amount. The cube root of 1.331 is 1.1. Subtract one for an annual rate of 10%. Dividing the cumulative gain of 33.1% by three would give a simple average. If you make extra deposits, the balance ratio alone no longer measures investment return."
+        }
+      ]
+    }
+  },
+  {
+    "model": "ba-ii-plus",
+    "symbol": "cash",
+    "related": [
+      "begin-end-hp-12c",
+      "annual-yield-ba-ii-plus"
+    ],
+    "examples": [
+      {
+        "keys": "5 N 6 I/Y 0 PV 10000 FV CPT PMT",
+        "result": "-1773.96"
+      }
+    ],
+    "pt-BR": {
+      "slug": "poupanca-meta-aporte-ba-ii-plus",
+      "title": "Calcular o aporte anual para uma meta na BA II Plus | RPN Kit",
+      "heading": "Quanto guardar por ano para chegar a R$ 10.000?",
+      "description": "Use CPT PMT para planejar cinco depósitos iguais no fim de cada ano. A taxa de 6% é uma hipótese para o exercício.",
+      "sections": [
+        {
+          "heading": "O último depósito não rende juros",
+          "text": "Comece sem saldo e use um período por ano no modo END. A primeira contribuição rende por quatro anos. A quinta entra no dia da meta. Registre cinco em N, seis em I/Y e zero em PV. A meta positiva em FV produz um depósito negativo de R$ 1.773,96."
+        },
+        {
+          "heading": "Confira somando os cinco fatores",
+          "text": "Cada real depositado em todos os vencimentos gera 1,06⁴ + 1,06³ + 1,06² + 1,06 + 1 = 5,63709296 reais ao final. Divida 10.000 por esse fator. Guarde a precisão antes de arredondar ou ajuste o último depósito pelos centavos que faltarem."
+        },
+        {
+          "heading": "Seu plano depende do rendimento?",
+          "text": "Sem juros seriam R$ 2.000 por ano, cerca de R$ 226 a mais em cada aporte. Esse é um cenário útil para testar o orçamento. Trocar depósitos anuais por mensais exige ajustar a taxa e o calendário. Considere ainda impostos e taxas antes de definir uma meta líquida."
+        }
+      ]
+    },
+    "en": {
+      "slug": "savings-deposits-ba-ii-plus",
+      "title": "Find annual savings deposits with PMT on the BA II Plus | RPN Kit",
+      "heading": "How much should you save each year to reach $10,000?",
+      "description": "Use CPT PMT to plan five equal year-end deposits. A 6% annual return is an assumption for this calculation.",
+      "sections": [
+        {
+          "heading": "The last deposit earns no interest",
+          "text": "Start at zero with one period per year and payments in END mode. The first contribution grows for four years. The fifth arrives on the target date. Store five in N, six in I/Y and zero in PV. A positive target in FV gives a negative deposit of $1,773.96."
+        },
+        {
+          "heading": "Add the five growth factors to check",
+          "text": "One dollar deposited at every year-end grows to 1.06⁴ + 1.06³ + 1.06² + 1.06 + 1 = 5.63709296 dollars in total. Divide 10,000 by that factor. Keep the unrounded amount for projections or adjust the final deposit for any rounding difference."
+        },
+        {
+          "heading": "How much depends on the return?",
+          "text": "At zero interest you would need $2,000 per year, roughly $226 more per deposit. That gives you a second budget scenario. Switching to monthly deposits requires a different rate and schedule. Allow for fees and taxes if your target is an after-tax balance."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp15c",
+    "symbol": "science",
+    "related": [
+      "rpn-calculator-basics",
+      "radians-degrees-scientific-991"
+    ],
+    "examples": [
+      {
+        "keys": "6 g √x 8 g √x + √x",
+        "result": "10.0000"
+      }
+    ],
+    "pt-BR": {
+      "slug": "hipotenusa-hp-15c",
+      "title": "Hipotenusa na HP 15C com x² e raiz quadrada | RPN Kit",
+      "heading": "Como calcular a diagonal de um retângulo na HP 15C",
+      "description": "Encontre a diagonal de um espaço de 6 m por 8 m usando a função azul x² e a raiz quadrada da mesma tecla. A pilha guarda o primeiro quadrado.",
+      "sections": [
+        {
+          "heading": "Duas funções na mesma tecla",
+          "text": "O retângulo tem um ângulo de 90° entre os lados medidos. Sua diagonal é a hipotenusa do triângulo formado por esses dois lados. Pressione g antes de √x para elevar 6 ao quadrado. Confira 36. Digitar 8 inicia o próximo número e preserva 36 no nível anterior da pilha."
+        },
+        {
+          "heading": "Em que momento tirar a raiz?",
+          "text": "Repita a função azul para obter 64. Some antes de tirar a raiz. O visor deve passar por 100, que representa metros quadrados. Agora use √x sem g. Como 10 × 10 = 100, a diagonal mede 10 m. A configuração de graus ou radianos não interfere."
+        },
+        {
+          "heading": "Confira a medida no local",
+          "text": "A diagonal precisa ser maior que o maior lado e menor que a soma dos lados. Neste caso, deve ficar entre 8 e 14 m. Se uma das medidas estiver em centímetros, converta antes de elevar ao quadrado. Para um ângulo diferente de 90°, só os dois comprimentos não determinam a diagonal."
+        }
+      ]
+    },
+    "en": {
+      "slug": "hypotenuse-hp-15c",
+      "title": "HP 15C hypotenuse with the square and square root keys | RPN Kit",
+      "heading": "How to find a rectangle’s diagonal on the HP 15C",
+      "description": "Find the diagonal of a 6 m by 8 m floor with the blue x² function and the square root on the same key. The stack holds the first square.",
+      "sections": [
+        {
+          "heading": "Two functions on one key",
+          "text": "The floor edges meet at a right angle. Its diagonal is the hypotenuse of the triangle formed by those edges. Press g before √x to square 6 and check that you get 36. Typing 8 starts a new number while keeping 36 on the next stack level."
+        },
+        {
+          "heading": "When to take the square root",
+          "text": "Repeat the blue function to get 64. Add before taking the square root. The display should pass through 100, in square meters. Now press √x without g. Since 10 × 10 = 100, the diagonal measures 10 m. The angle setting has no effect here."
+        },
+        {
+          "heading": "Check the measurement on site",
+          "text": "The diagonal must be longer than the longest side and shorter than the sum of the sides. Here it must fall between 8 and 14 m. Convert any measurements in centimeters before squaring. If the angle differs from 90°, the two lengths alone cannot determine the diagonal."
+        }
+      ]
+    }
+  },
+  {
+    "model": "hp15c",
+    "symbol": "stack",
+    "related": [
+      "hypotenuse-hp-15c",
+      "scientific-calculator-guide"
+    ],
+    "examples": [
+      {
+        "keys": "12 Σ+ 16 Σ+ 23 Σ+ 17 Σ+ g 0",
+        "result": "17.0000"
+      }
+    ],
+    "pt-BR": {
+      "slug": "media-aritmetica-hp-15c",
+      "title": "Média aritmética na HP 15C usando Σ+ e x̄ | RPN Kit",
+      "heading": "Como calcular a média de uma série na HP 15C",
+      "description": "Registre quatro tempos de entrega com Σ+ e recupere a média com g e 0. Aprenda a distinguir o contador de observações do resultado.",
+      "sections": [
+        {
+          "heading": "Registre uma entrega por vez",
+          "text": "Quatro pedidos demoraram 12, 16, 23 e 17 minutos. Use uma sessão vazia. Após cada tempo pressione Σ+ uma vez. A contagem deve chegar a 4. Se houver cinco registros, reinicie a prévia e repita a série antes de calcular. O reinício apaga os outros cálculos da sessão web."
+        },
+        {
+          "heading": "Encontre o símbolo de média",
+          "text": "Procure x̄ em azul abaixo do zero. Pressione g e depois 0 para consultar a média. Os tempos somam 68 minutos. Dividindo por quatro pedidos, o resultado é 17 minutos. O fato de o último pedido ter levado exatamente 17 minutos é coincidência."
+        },
+        {
+          "heading": "A média representa uma entrega típica?",
+          "text": "Ordene os tempos como 12, 16, 17 e 23. A mediana é 16,5 minutos, a média dos dois valores centrais. A entrega mais demorada puxa a média para cima. Ao juntar dados de turnos diferentes, guarde as contagens de cada turno para evitar dar o mesmo peso a grupos de tamanhos distintos."
+        }
+      ]
+    },
+    "en": {
+      "slug": "mean-hp-15c",
+      "title": "Arithmetic mean on the HP 15C using Σ+ and x̄ | RPN Kit",
+      "heading": "How to average a list of numbers on the HP 15C",
+      "description": "Record four delivery times with Σ+ and recall their mean with g and 0. Learn to tell the observation count apart from the average.",
+      "sections": [
+        {
+          "heading": "Record one delivery at a time",
+          "text": "Four orders took 12, 16, 23 and 17 minutes. Start with an empty session. Press Σ+ once after each time. The count should reach 4. If it reaches five, reset the preview and enter the series again. A reset clears other work in the same web session."
+        },
+        {
+          "heading": "Find the mean symbol",
+          "text": "Look for the blue x̄ below zero. Press g followed by 0 to recall the mean. The delivery times add up to 68 minutes. Divide by four orders to get 17 minutes. The fact that the final order also took 17 minutes is a coincidence."
+        },
+        {
+          "heading": "Is the average a typical delivery?",
+          "text": "Sort the times into 12, 16, 17 and 23. The median is 16.5 minutes, halfway between the two middle observations. The slowest delivery pulls the mean upward. If you combine shifts, retain the order count for each shift so you can weight groups of different sizes correctly."
+        }
+      ]
+    }
+  },
+  {
+    "model": "scientific-991",
+    "symbol": "science",
+    "related": [
+      "hypotenuse-hp-15c",
+      "scientific-calculator-guide"
+    ],
+    "examples": [
+      {
+        "keys": "sin 30 ) =",
+        "result": "0.5"
+      },
+      {
+        "keys": "DRG sin π ÷ 6 ) =",
+        "result": "0.5"
+      }
+    ],
+    "pt-BR": {
+      "slug": "graus-radianos-scientific-991",
+      "title": "Graus e radianos com DRG na Scientific 991 | RPN Kit",
+      "heading": "Por que o seno de 30 não deu 0,5?",
+      "description": "Compare 30 graus com π/6 radianos na Scientific 991. Confira a unidade no visor e descubra quando pressionar DRG antes de calcular.",
+      "sections": [
+        {
+          "heading": "Primeiro teste em graus",
+          "text": "Na prévia com perfil 991LA CW, confira DEG no alto do visor. A tecla sin já abre o parêntese. Digite 30, feche o parêntese e pressione a tecla de igual. A resposta é 0,5. Em um triângulo retângulo com ângulo de 30°, o cateto oposto mede metade da hipotenusa."
+        },
+        {
+          "heading": "Repita o ângulo em radianos",
+          "text": "Partindo de DEG, pressione DRG uma vez e confira RAD. Como uma meia-volta tem 180° ou π radianos, 30 × π ÷ 180 = π/6. Na segunda sequência, mantenha a divisão dentro do seno. Usar a tecla π evita truncar a constante."
+        },
+        {
+          "heading": "Se o resultado aparecer negativo",
+          "text": "Em RAD, digitar 30 diretamente calcula o seno de 30 radianos, aproximadamente −0,988. Mudar a unidade não converte automaticamente o número digitado. Confira o indicador, reescreva o ângulo na unidade desejada e só então avalie a expressão. Fechar o parêntese antes da divisão calcularia sen(π) ÷ 6."
+        }
+      ]
+    },
+    "en": {
+      "slug": "radians-degrees-scientific-991",
+      "title": "Switch degrees and radians with DRG on the Scientific 991 | RPN Kit",
+      "heading": "Why didn’t sin(30) give 0.5?",
+      "description": "Compare 30 degrees with π/6 radians on the Scientific 991. Check the display and decide when to press DRG before evaluating a sine.",
+      "sections": [
+        {
+          "heading": "Start with degrees",
+          "text": "In the 991LA CW web profile, look for DEG at the top of the display. The sin key opens a parenthesis for you. Type 30, close the parenthesis and press equals. The answer is 0.5. In a right triangle the side opposite a 30° angle is half the hypotenuse."
+        },
+        {
+          "heading": "Enter the same angle in radians",
+          "text": "Starting from DEG, press DRG once and check for RAD. Half a turn measures 180° or π radians, so 30 × π ÷ 180 = π/6. Keep the division inside the sine in the second sequence. Using the π key avoids rounding the constant."
+        },
+        {
+          "heading": "If the answer is negative",
+          "text": "Entering 30 directly in RAD evaluates the sine of 30 radians, approximately −0.988. Switching units does not convert the number you typed. Check the indicator, reenter the angle in the intended unit and evaluate again. Closing the parenthesis before division would calculate sin(π) ÷ 6."
+        }
+      ]
+    }
+  },
+  {
+    "model": "scientific-991",
+    "symbol": "science",
+    "related": [
+      "scientific-calculator-guide",
+      "radians-degrees-scientific-991"
+    ],
+    "examples": [
+      {
+        "keys": "3 a/b 4 + 1 a/b 8 =",
+        "result": "0.875"
+      },
+      {
+        "keys": "3 a/b 4 + 1 a/b 8 = S⇔D",
+        "result": "(7)/(8)"
+      }
+    ],
+    "pt-BR": {
+      "slug": "fracao-decimal-scientific-991",
+      "title": "Somar frações e converter para decimal na Scientific 991 | RPN Kit",
+      "heading": "Como alternar entre fração e decimal com S⇔D",
+      "description": "Uma receita pede 3/4 de xícara e depois mais 1/8. Use a tecla a/b para somar as medidas e leia a mesma quantidade em duas formas.",
+      "sections": [
+        {
+          "heading": "Monte as duas frações",
+          "text": "No perfil 991LA CW da prévia, digite o numerador, pressione a/b e digite o denominador. Some a segunda medida da mesma forma. Após a tecla de igual, a prévia mostra 0,875. O ponto no visor funciona como a vírgula decimal usada em português."
+        },
+        {
+          "heading": "Leia o resultado em oitavos",
+          "text": "Na segunda sequência, pressione S⇔D após o resultado. A prévia web escreve a fração em linha, com parênteses em volta do numerador e do denominador. Três quartos são seis oitavos. Somando mais um oitavo, você obtém 7/8. Para completar uma xícara falta 1/8."
+        },
+        {
+          "heading": "Por que não somar os denominadores?",
+          "text": "O denominador nomeia o tamanho de cada parte. Somar 3 e 1 sobre 4 e 8 daria 4/12, menos do que a primeira medida sozinha. Outro teste rápido é dividir 7 por 8. O decimal termina exatamente em 0,875. Para uma dízima, evite redigitar um decimal arredondado antes de converter."
+        }
+      ]
+    },
+    "en": {
+      "slug": "fractions-decimals-scientific-991",
+      "title": "Add fractions and switch to decimals on the Scientific 991 | RPN Kit",
+      "heading": "How to switch between fractions and decimals with S⇔D",
+      "description": "A recipe calls for 3/4 cup followed by another 1/8 cup. Add the measurements with the a/b key and read the same quantity in two forms.",
+      "sections": [
+        {
+          "heading": "Enter the two fractions",
+          "text": "In the 991LA CW browser profile, type the numerator, press a/b and type the denominator. Add the second measurement the same way. After you press equals, the web display shows 0.875. Keep that result on screen to change its representation."
+        },
+        {
+          "heading": "Read the answer in eighths",
+          "text": "The second sequence adds S⇔D after the result. The browser writes a fraction on one line with parentheses around the numerator and denominator. Three quarters equal six eighths. One more eighth gives 7/8 cup, leaving room for another 1/8 cup before the cup is full."
+        },
+        {
+          "heading": "Why can’t you add the denominators?",
+          "text": "A denominator names the size of each piece. Adding 3 and 1 over the sum of 4 and 8 would give 4/12, less than the first measure alone. Check by dividing 7 by 8. The decimal ends at exactly 0.875. With a repeating decimal, avoid retyping a rounded display before converting."
+        }
+      ]
+    }
+  }
+]

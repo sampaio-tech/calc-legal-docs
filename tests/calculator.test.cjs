@@ -73,3 +73,41 @@ test('Physical-key mappings respect notation and isolate fresh previews', () => 
   assert.equal(numeric(platinum.press()),0);
   assert.equal(numeric(classic.press()),10);
 });
+
+test('Worked guide examples agree with independent formulas and the pinned engines', () => {
+  const payment=12000*0.01/(1-1.01**-12);
+  const annuity=100*(1.01**12-1)/0.01;
+  const expected={
+    'successive-discounts-hp-12c':[500*.8*.9,100*(.8*.9-1)],
+    'percent-change-hp-12c':[100*(92/80-1),100*(80/92-1)],
+    'fixed-payment-hp-12c':[-payment,12*payment-12000],
+    'present-value-hp-12c':[-10000/1.01**24],
+    'begin-end-hp-12c':[annuity,annuity*1.01],
+    'effective-annual-rate-hp-12c':[100*(1.01**12-1)],
+    'algebraic-rpn-hp-12c-platinum':[(45+15)/3,(45+15)/3],
+    'annual-yield-ba-ii-plus':[100*(Math.cbrt(10648/8000)-1)],
+    'savings-deposits-ba-ii-plus':[-10000*.06/(1.06**5-1)],
+    'hypotenuse-hp-15c':[Math.hypot(6,8)],
+    'mean-hp-15c':[(12+16+23+17)/4],
+    'radians-degrees-scientific-991':[Math.sin(30*Math.PI/180),Math.sin(Math.PI/6)],
+    'fractions-decimals-scientific-991':[3/4+1/8,7/8]
+  };
+  const guides=require('../content/guides.json');
+  assert.deepEqual(guides.map(guide=>guide.en.slug).sort(),Object.keys(expected).sort());
+  for(const guide of guides){
+    const answers=expected[guide.en.slug];
+    assert.equal(guide.examples.length,answers.length);
+    guide.examples.forEach(({keys,result},index)=>{
+      const labels=keys.split(' ').flatMap(key=>/^\d+$/.test(key)?[...key]:[key]);
+      const frame=press(createSession(guide.model),labels);
+      assert.equal(frame.rejected,false,keys);
+      if(result==='(7)/(8)'){
+        assert.equal(frame.value,'\\frac{7}{8}');
+        assert.equal(answers[index],.875);
+      } else {
+        assert.equal(frame.value.replaceAll(',',''),result,keys);
+        assert.equal(answers[index].toFixed(result.split('.')[1].length),result,keys);
+      }
+    });
+  }
+});
