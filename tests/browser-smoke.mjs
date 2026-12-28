@@ -7,8 +7,24 @@ import {createServer} from 'node:http';
 
 
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp'};
+let legacyPage=true;
+const legacyRoute='/calc-legal-docs/en/calculators/hp-12c/';
+const legacyRequests=[];
 const server=createServer(async(request,response)=>{
   const path=new URL(request.url,'http://localhost').pathname;
+  if (path===legacyRoute && legacyPage) {
+    response.writeHead(200,{'content-type':'text/html','cache-control':'no-cache'}).end(
+      '<h1>Cached version</h1><link rel="stylesheet" href="../../../assets/site.css"><script src="../../../assets/calculator/preview.js"></script>'
+    );
+    return;
+  }
+  if (request.url===path && (path.endsWith('/site.css') || path.endsWith('/preview.js'))) {
+    legacyRequests.push(path);
+    response.writeHead(200,{'content-type':types[extname(path)],'cache-control':'max-age=3600'}).end(
+      path.endsWith('/site.css') ? '.calculator-key-face{display:none}' : 'window.legacyPreview=true'
+    );
+    return;
+  }
   const file=resolve('docs',path.slice('/calc-legal-docs/'.length)+(path.endsWith('/')?'index.html':''));
   if (!path.startsWith('/calc-legal-docs/') || !file.startsWith(resolve('docs')+'/')) return response.writeHead(404).end();
   try {
@@ -87,6 +103,15 @@ try {
   }
   await command('Page.enable');
   await command('Runtime.enable');
+  await navigate('en/calculators/hp-12c',1440,1000);
+  assert.equal(await evaluate('window.legacyPreview'),true);
+  assert.equal(legacyRequests.length,2);
+  legacyPage=false;
+  await command('Page.reload',{ignoreCache:false});
+  await waitUntil(()=>evaluate('document.readyState==="complete" && !!document.querySelector(".calculator-key-face")'));
+  assert.ok(await evaluate('!window.legacyPreview && document.querySelector(".calculator-reset svg").clientWidth===19'));
+  assert.equal(legacyRequests.length,2);
+  await screen('hp-12c-english');
   await navigate('',1440,1000);
   await screen('home-desktop');
   await navigate('',390,844);
@@ -234,6 +259,35 @@ try {
   for(const width of [390,834,1440]){
     for(const route of routes){
       await navigate(route,width,950);
+      assert.ok(await evaluate(`document.querySelector("header nav a") && document.querySelector("footer a") && [...document.querySelectorAll("link[rel=stylesheet],link[rel=icon],script[src],img")].every(node=>new URL(node.src||node.href).searchParams.has("v"))`),route);
+      if(await evaluate('!!document.querySelector(".calculator-mount")')){
+        const geometry=await evaluate(`(() => {
+          const reset=document.querySelector('.calculator-reset');
+          const icon=reset.querySelector('svg');
+          const colors=['f','g'].map(label=>document.querySelector('[data-face="'+label+'"] .calculator-key-face')).filter(Boolean).map(face=>getComputedStyle(face).backgroundColor);
+          const separate=[...document.querySelectorAll('.calculator-key')].every(key=>{
+            const face=key.querySelector('.calculator-key-face');
+            const upper=key.querySelector('.calculator-key-upper');
+            const lower=face.querySelector('.calculator-key-lower');
+            return face.clientWidth>0 && (!upper || upper.getBoundingClientRect().bottom<=face.getBoundingClientRect().top+1)
+              && (!lower || lower.getBoundingClientRect().top>=face.querySelector('.calculator-key-label').getBoundingClientRect().bottom-1);
+          });
+          const scientific=!!document.querySelector('.calculator-profile');
+          const algebraic=scientific||!!document.querySelector('[data-face="CPT"]');
+          const sequence=algebraic?['8','+','3','=']:['8','ENTER','3','+'];
+          for(const label of sequence)document.querySelector('[data-face="'+label+'"]').click();
+          const result=Number(document.querySelector('.calculator-value').textContent);
+          reset.click();
+          return {colors,separate,result,reset:Number(document.querySelector('.calculator-value').textContent),
+            size:[icon.clientWidth,icon.clientHeight],profiles:document.querySelectorAll('.calculator-profile option').length};
+        })()`);
+        assert.deepEqual(geometry.size,[19,19],route);
+        assert.equal(geometry.separate,true,route);
+        assert.equal(geometry.result,11,route);
+        assert.equal(geometry.reset,0,route);
+        if(route.includes('hp-'))assert.deepEqual(geometry.colors,['rgb(239, 149, 84)','rgb(98, 178, 237)'],route);
+        if(route.includes('scientific-991'))assert.equal(geometry.profiles,58,route);
+      }
       if(width===390) assert.deepEqual(await evaluate('('+textContrastFailures.toString()+')()'),[],route+' text contrast');
       assert.deepEqual(await evaluate(`[...document.querySelectorAll('button,a,summary,h1,.calculator-key-label,.calculator-key-upper,.calculator-key-lower')].filter(element=>element.clientWidth>0 && element.scrollWidth>element.clientWidth+2).map(element=>element.className+' '+element.textContent.slice(0,25))`),[],route+' at '+width);
     }

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import urljoin
@@ -116,12 +117,19 @@ def relative_route(current: str, target: str) -> str:
     return relative
 
 
+def versioned(route: str) -> str:
+    if not route.startswith("assets/"):
+        return route
+    fingerprint = sha256((ROOT / route).read_bytes()).hexdigest()[:20]
+    return f"{route}?v={fingerprint}"
+
+
 def href(current: str, target: str) -> str:
-    return escape(relative_route(current, target), quote=True)
+    return escape(relative_route(current, versioned(target)), quote=True)
 
 
 def url(route: str) -> str:
-    return urljoin(SITE_URL, route)
+    return urljoin(SITE_URL, versioned(route))
 
 
 def cover(route: str, name: str, alt: str, width: int, height: int, eager: bool = False) -> str:

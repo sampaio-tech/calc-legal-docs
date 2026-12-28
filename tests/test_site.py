@@ -1,8 +1,10 @@
 from collections import Counter
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import os
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -83,6 +85,15 @@ class SiteAcceptanceTest(unittest.TestCase):
                 canonicals.extend(parser.canonical)
         self.assertEqual(len(titles), len(set(titles)))
         self.assertEqual(len(canonicals), len(set(canonicals)))
+
+    def test_asset_fingerprints(self):
+        for page in OUTPUT.rglob("*.html"):
+            references = re.findall(r'assets/[^"<> ]+?\.(?:png|webp|svg|js|css)(?:\?[^"<> ]*)?', page.read_text())
+            self.assertTrue(references, page)
+            for reference in references:
+                route = urlsplit(reference)
+                fingerprint = sha256((OUTPUT / route.path).read_bytes()).hexdigest()[:20]
+                self.assertEqual(route.query, f"v={fingerprint}", (page, reference))
 
     def test_relative_links_and_assets(self):
         for path, parser in self.pages.items():
