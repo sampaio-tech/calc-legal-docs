@@ -262,6 +262,15 @@ try {
     let displays=0;
     for(const route of routes){
       await navigate(route,width,950);
+      if (route==='' || route==='en/') {
+        const lineup=await evaluate(`[...document.querySelectorAll('.hero-art img')].map(image=>{
+          const bounds=image.getBoundingClientRect();
+          const visible=image.complete && image.naturalWidth && bounds.left>=0 && bounds.right<=innerWidth &&
+            document.elementFromPoint(bounds.x+bounds.width/2,bounds.y+bounds.height/2)===image;
+          return visible ? image.alt : null;
+        })`);
+        assert.deepEqual(lineup,['HP 15C','HP 12C','HP 12C Platinum','Scientific 991','BA II Plus'],route+' at '+width);
+      }
       assert.ok(await evaluate(`document.querySelector("header nav a") && document.querySelector("footer a") && [...document.querySelectorAll("link[rel=stylesheet],link[rel=icon],script[src],img")].every(node=>new URL(node.src||node.href).searchParams.has("v"))`),route);
       if(await evaluate('!!document.querySelector(".calculator-mount")')){
         const geometry=await evaluate(`(() => {

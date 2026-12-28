@@ -322,6 +322,9 @@ def homepage(language: str, content: list[dict]) -> Page:
     heading = loc(language, "Cinco calculadoras. Um só app.", "Five calculators. One app.")
     description = loc(language, "Experimente calculadoras financeiras e científicas online. Aprenda RPN, juros compostos, VPL, TIR, amortização e matemática com o RPN Kit.",
                       "Try financial and scientific calculators online. Learn RPN, compound interest, NPV, IRR, amortization and mathematics with RPN Kit.")
+    models = {model.key: model for model in MODELS}
+    lineup = ("hp15c", "hp12c", "hp12c-platinum", "scientific-991", "ba-ii-plus")
+    artwork = "".join(cover(route, models[key].image, models[key].name, 480, 1044, True) for key in lineup)
     body = f"""<section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
 <h1>{loc(language,"Cinco calculadoras.<br> Um só app.","Five calculators.<br> One app.")}</h1>
@@ -329,9 +332,7 @@ def homepage(language: str, content: list[dict]) -> Page:
 <div class="action-row">{button(route,calculator_index(language),STRINGS[language]["test"],"light")}
 <a class="text-link" href="{href(route,guide_index(language))}">{icon("guide")}{loc(language,"Explorar guias","Explore guides")}</a></div>
 </div><div class="hero-art">
-{cover(route,"classic.webp","HP 12C",480,1044,True)}
-{cover(route,"platinum.webp","HP 12C Platinum",480,1044,True)}
-{cover(route,"profiles.webp","Scientific 991",480,1044,True)}
+{artwork}
 </div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div class="section-intro">
 <h2>{loc(language,"Escolha sua calculadora","Choose your calculator")}</h2>
